@@ -1,27 +1,31 @@
 {
   "title": "Illumination near the half-cube and beyond in dimension four",
+  "version": "2.0.0",
+  "publication_date": "2026-12-06",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-06",
-  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
   "language": "eng",
-  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "For an origin-symmetric four-dimensional convex body K normalized by a minimum-volume circumscribed parallelotope [-1,1]^4 with polar l_1-radius L = max_{q in K^o} ||q||_1, we prove that there exists a universal delta > 0 such that L <= 2 + delta implies I(K) <= 28 (via a closed L = 2 theorem covering one-sided coordinate contacts across all 531,441 signed contact patterns and Hausdorff compactness), and that L >= 159/50 = 3.18 in a centre-preprocessed frame implies I(K) <= 30 (via 1,201 exact rational cells with adaptive single-edge deletions and two-edge-pair mergers). Both results hold without polytopality assumptions. We further prove fixed smallest-axis deletion for L >= 339/100, single-candidate and third-coordinate 30-direction bounds, golden-ratio 28- and 26-direction bounds (including L >= 3 + (5+sqrt(5))/10), sharp dark-midpoint theorems (at most 6 dark pairs, 3/4 supplementary pairs), explicit obstructions for unmodified sign diagonals (2 < L <= 17/8), prescribed two-edge mergers (2 < L <= 2.1), and single-maximal-normal edge deletions (L = 17/8 and 2 < L <= 101/50), and a 5-normal / 156-generator Caratheodory reduction for the remaining oriented merger question.",
+  "description": "Version 2.0.0 lowers the uniform upper endpoint for thirty-direction illumination of origin-symmetric four-dimensional convex bodies (including non-polytopes) from L = 159/50 = 3.18 to L = 299/100 = 2.99 in a centre-preprocessed maximum-determinant frame (and L > 299/100 in any optimal frame), using 302 exact rational parameter cells with simultaneous two- and three-row polar-section determinant tests (including 179 three-to-two mergers and four-to-three mergers on [3.10, 3.18]). At the lower end, it establishes I(K) <= 28 for L <= 2 + delta_0 in every optimal frame with an explicit positive dyadic increment delta_0 = 2^{-8^{N+1}}, N = 105(20^{13}+1), transferring a uniform inward margin from at most 216 tube anchors. Additional exact polar boxes reach L = 5/2, together with analytic minor exclusions and adversarial reconstruction results.",
   "keywords": [
-    "Convex geometry",
-    "Discrete geometry",
-    "Illumination number",
+    "illumination number",
+    "centrally symmetric convex body",
     "Hadwiger covering problem",
-    "Centrally symmetric convex body"
-  ]
+    "maximum determinant",
+    "parallelotope"
+  ],
+  "notes": "Version 2.0.0 lowers the uniform upper illumination threshold I(K) <= 30 from L = 3.18 to L = 2.99 via 302 exact rational cells and simultaneous polar-section minor tests, supplies an explicit positive dyadic increment delta_0 = 2^{-8^{N+1}} for I(K) <= 28 near L = 2 (applicable to arbitrary non-polytopal convex bodies), adds exact polar boxes down to L = 5/2, and includes analytic multi-blocker exclusions."
 }

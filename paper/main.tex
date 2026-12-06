@@ -17,6 +17,7 @@
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\absconv}{\operatorname{absconv}}
 \newcommand{\high}{159/50}
+\newcommand{\bandend}{299/100}
 \newcommand{\gold}{r_{\!0}}
 \DeclareMathOperator{\sgn}{sgn}
 \title[Illumination near the half-cube]{Illumination near the half-cube and beyond in dimension four}
@@ -29,22 +30,23 @@ ORCID: \mbox{\href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}}.
 \subjclass[2020]{Primary 52A20; Secondary 52C17}
 \keywords{Illumination number, centrally symmetric convex body, Hadwiger covering problem,
 maximum determinant, parallelotope}
-\date{December 6, 2026}
+\date{Version 2.0.0, December 6, 2026}
 \begin{document}
 \begin{abstract}
 Write a minimum-volume circumscribed parallelotope of an origin-symmetric
 four-dimensional convex body \(K\) as \([-1,1]^4\). Let \(L\) be the
 maximum \(\ell_1\)-norm in the polar of \(K\) in these coordinates.
-We prove that a universal \(\delta>0\) exists such that \(L\le2+\delta\)
-implies \(I(K)\le28\). The argument at \(L=2\) includes optimal frames
-with one-sided coordinate contacts, which can arise under Hausdorff limits.
-At the other end, \(L\ge\high\) suffices for thirty directions in a
-centre-preprocessed frame. The proof either deletes a pair of cube-edge
-directions or replaces several pairs by a single line. A balanced polar
-point gives bounds of twenty-eight and, under a further inequality,
-twenty-six. Rational examples show that all exterior edges indicated by
-the maximizing normal can have strictly exclusive directions, even as
-\(L\) decreases to two.
+We give an explicit positive dyadic number \(\delta_0\) for which
+\(L\le2+\delta_0\) implies \(I(K)\le28\) in every optimal frame.
+The proof obtains a common inward margin for at most 216 points and transfers it
+to the boundary portions missed by the cube diagonals. At the upper
+end, \(L\ge\bandend\) suffices for thirty directions in a
+centre-preprocessed frame. Four edge pairs can be replaced by three
+lines on part of the parameter space. Testing two blockers of a single
+exposed face jointly gives further regions reaching \(L=5/2\).
+Balanced polar normals give bounds of twenty-eight and twenty-six.
+Examples with \(L\) arbitrarily close to two show why one cannot simply
+discard a direction associated with an exterior edge.
 \end{abstract}
 \maketitle
 
@@ -73,20 +75,22 @@ number itself is affine invariant. The centre condition used for the
 large-\(L\) results is specified in Section~\ref{sec:frame}.
 
 \begin{theorem}\label{th:main}
-For some universal \(\delta>0\), every optimal frame with
-\(L\le2+\delta\) gives \(I(K)\le28\). In a centre-preprocessed frame,
-\(L\ge\high\) gives \(I(K)\le30\).
+Let \(\delta_0=2^{-8^{N+1}}\), where \(N=105(20^{13}+1)\).
+In every optimal frame \(L\le2+\delta_0\) gives \(I(K)\le28\).
+In a centre-preprocessed frame \(L\ge\bandend\) gives \(I(K)\le30\).
+In an arbitrary optimal frame the latter conclusion holds for \(L>\bandend\).
 \end{theorem}
 
-The compactness argument for the first assertion gives no numerical value of \(\delta\). Its essential input is a closed class of frames at \(L=2\).
-A coordinate vector can lie on the relative boundary of its polar contact
-face in the limit even if it was a relative interior point throughout
-the approximating sequence. We keep the actual signs of the four
-coordinate contacts. At \(L=2\) the sixteen sign directions then need
-at most six additional opposite pairs. Six is sharp with the sign
-directions fixed. Just above two, all sixteen unmodified sign directions
-can miss even an axis centre.
-
+At \(L=2\) an optimal coordinate vector can be on the relative
+boundary of its polar contact face. Recording the actual signs on each
+of these faces gives a cover with sixteen diagonals and six further
+opposite pairs. Six is sharp for this initial family. Just above two,
+even an axis centre can escape all sixteen diagonals. Such a point
+must nevertheless lie in a thin tube around a coordinate line.
+Two extremal points of each tube suffice once their illumination
+margins have been made uniform. The resulting value of \(\delta_0\)
+is explicit and very small.
+ 
 For the second assertion, a polar point with large coordinate sum
 separates edges near one corner of \(Q\). Separation alone need not
 make the corresponding directions dispensable. We use inequalities for
@@ -101,8 +105,8 @@ of a polar point. Put \(\gold=(5+\sqrt5)/10\).
 Sufficient condition & Upper bound on \(I(K)\)\\
 \midrule
 \(L<2\) & \(16\)\\
-\(L\le2+\delta\) & \(28\)\\
-\(L\ge\high\) & \(30\)\\
+\(L\le2+\delta_0\) & \(28\)\\
+\(L\ge\bandend\) & \(30\)\\
 \(L>2,\ p_3\ge(L-1)/2\), or \(p_3\ge17/20\) & \(30\)\\
 \(p_4\ge\gold\) & \(28\)\\
 \(p_4\ge\gold,\ \sum p_i-2p_1\ge2\gold\) & \(26\)\\
@@ -306,7 +310,7 @@ necessary. Each opposite direction pair can serve at most one of
 these six antipodal pairs, and all six are missed by the sign directions.
 \end{proof}
 
-\begin{proof}[Proof of the low end of Theorem~\ref{th:main}]
+\begin{proof}[Qualitative extension beyond \(L=2\)]
 Suppose there are counterexamples with \(L_n\le2+1/n\). Between \(C\)
 and \(Q\) the sequence has a Hausdorff-convergent subsequence, by the
 selection theorem for convex bodies. Its limit \(K\) still contains
@@ -336,6 +340,196 @@ Thus removal of an exterior corner and its opposite from the sixteen
 sign labels cannot give an illumination theorem even arbitrarily
 close to \(L=2\). There are eight opposite pairs of sign labels.
 \end{example}
+
+\subsection{A rational increment}
+
+The obstruction to a numerical margin is that an axial face can acquire
+a new signed coordinate in a limit. We first select scales at which
+the possible signs of near-axial rows are stable. Only finitely many
+primal points need a quantitative estimate. The tube argument below
+explains why this is enough even when the boundary is curved.
+
+Set
+\begin{equation}\label{eq:delta-explicit}
+ \begin{gathered}
+ N=105(20^{13}+1),\qquad a_i=2^{-8^{i+1}}\quad(0\le i\le N),\\
+ \beta=a_{N-1},\qquad \gamma=\beta^3/32,\qquad \delta_0=a_N=\beta^8 .
+ \end{gathered}
+\end{equation}
+The formula specifies a rational number without an existence parameter.
+It is far smaller than the parameter intervals in the upper-end estimates.
+
+\begin{lemma}\label{lem:anchors}
+Suppose \(C\subset K_0\subset Q\) has an optimal coordinate frame and
+\(P_0=K_0^\circ\subset 2C\). Fix finitely many points of \(K_0\) such that at most 104 distinct
+values of \(\min(|x_i|,1-|x_i|)\) lie in \([\beta,a_0]\) among their
+coordinates. The sixteen sign labels and at most six further opposite pairs give each
+point a positive step into \((1-\gamma)K_0\).
+\end{lemma}
+\begin{proof}
+For each coordinate of each specified point record
+\(\min(|x_i|,1-|x_i|)\). Divide the first \(N\) scales into 105
+blocks of \(20^{13}+1\) consecutive indices. Their closed ranges in
+\(\mathbb R\) are disjoint. At least one range contains none of the
+recorded numbers.
+
+For two indices \(r<t\) in this block, record \((i,j,\sigma)\), with
+\(i\ne j\) and \(\sigma=\pm1\), if some \(q\in P_0\) satisfies
+\[
+ q_i\ge1-a_t,\qquad \sigma q_j\ge a_r .
+\]
+Write \(G(r,t)\) for the set of triples. If one index interval contains
+another, its recorded set is contained in that of the smaller interval.
+Each set has one of the nine types of Theorem~\ref{th:closed} on each
+unordered coordinate pair. Indeed, contrary signs in opposite orders
+would give a minor of magnitude at least
+\((1-a_t)^2+a_r^2>1\), since \(a_t\le a_r^8\).
+In particular at most twelve triples are recorded.
+
+There are twenty-one indices in the selected block for which all pairs
+record the same set \(G\). To see this, split the index interval into
+twenty equal subintervals. If all twenty sets agree with the set of the
+whole interval, the twenty-one endpoints work by containment. Otherwise
+pass to a subinterval with a strictly larger set and repeat. Thirteen
+successive strict increases are impossible. The initial interval has
+length \(20^{13}\), so every required split is integral. Denote the
+twenty-one decreasing scales by \(\alpha_0,\ldots,\alpha_{20}\), and put
+\[
+ H=\alpha_0,\qquad h=\alpha_{20},\qquad
+ \theta=\alpha_{18},\qquad \mu=\theta\alpha_{14}/4.
+\]
+Every adjacent pair satisfies \(\alpha_{i+1}\le\alpha_i^8\) and
+\(H\le1/256\). Realize the certificate of Theorem~\ref{th:closed}
+for \(G\), using boost size \(\theta\).
+
+Fix one anchor \(x\), and put \(u_i=|x_i|\).
+Take \(U=\{i:1-u_i\le h\}\), \(Z=\{i:u_i\le h\}\) and \(D=Z^c\).
+Every coordinate outside \(U\) has \(1-u_i\ge H\) and every coordinate
+in \(D\) has \(u_i\ge H\). A stratum rejected by the first sign test in
+Theorem~\ref{th:closed} cannot occur. Indeed take its witness from
+\(G(\alpha_0,\alpha_{20})\), where the two scales indicate their
+indices. Orient the row by the sign of \(x_i\). Its contributions at
+\(i,j\) sum to at least \((1-h)^2+H^2\). Each other coordinate in
+\(D\) contributes at least \(-\alpha_2\), by the absence of the adverse
+triple at scales \(\alpha_2,\alpha_3\). Coordinates in \(Z\) cost at
+most \(4h\) in total. The resulting product exceeds one because
+\(8H^8<H^2\).
+
+Consequently the certificate supplies a sign completion \(s\) on \(D\)
+and either the sign alone or the compatible weights \(w_i\in\{0,1\}\).
+A sign alone is used when no support pair survives for that completion.
+This also covers empty \(U\) or \(Z\). When both are singletons, choose
+a sign on \(Z\) whose required sign is absent in at least one direction,
+using the nine-type restriction. These are all cases outside the
+enumeration \(|U|+|Z|\ge3\). Let \(b_i=s_i(1+\theta w_i)\), with
+\(w=0\) for the sign alone.
+
+We claim \(q\cdot b>\mu\) whenever \(q\in P_0\) and \(q\cdot x\ge1-h\).
+Suppose instead that \(q\cdot b\le\mu\). Write \(z_i=s_iq_i\) and denote
+the total positive and negative masses by \(M_+,M_-\).
+Then \(M_++M_-\le2\), \(M_+-M_-\le3\theta\), and
+\(\sum z_i u_i\ge1-5h\), since the completion can disagree with \(x\)
+only on \(Z\). It follows that
+\begin{gather*}
+ 1-5h\le M_+\le1+3\theta/2,\qquad M_-\ge1-4\theta,\qquad
+ M_+-M_-\ge-10h,\\
+ \sum_{z_i>0}(1-u_i)z_i+\sum_{z_i<0}u_i|z_i|\le3\theta .
+\end{gather*}
+Among the five disjoint closed intervals
+\([\alpha_{j+2},\alpha_j]\), \(j=2,5,8,11,14\), one contains none
+of the four magnitudes \(|q_i|\). Write its three scales as \(a,b',c\)
+in decreasing order. Keep in \(A,B\) the positive and negative entries
+of magnitude at least \(a\), respectively. Discarded entries have
+magnitude below \(c\). Both sets are nonempty. The last display and
+\(Ha>3\theta\) imply \(A\subset U\) and \(B\subset Z\).
+If either support is a singleton, its entry has magnitude at least
+\(1-4\theta-4c\ge1-b'\). Each entry in the opposite support has
+magnitude at least \(a\). Thus the required directed signs are recorded
+at scales \(a,b'\), with precisely the signs in the second test of
+Theorem~\ref{th:closed}. This rules out the sign-alone case.
+
+Let \(J=\{i:w_i=1\}\). If \(A\subset J\) and \(B\not\subset J\),
+then \(\sum_{i\in J}z_i\ge M_+-M_-+a-4c\).
+If \(A\cap J\ne\varnothing\) and \(B\cap J=\varnothing\), this
+sum is at least \(a-4c\). One of the alternatives holds by the binary
+weight certificate. Thus
+\[
+ q\cdot b\ge-10h+\theta(a-4c-10h)>\theta a/4\ge\mu .
+\]
+Here \(4c\le a/8\) and \(10h\le\theta a/8\), using
+\(h\le\theta^8,\ \theta\le a,\ c\le a^8\). This proves the claim.
+
+Use the positive step \(h/8\). For the rows with \(q\cdot x<1-h\),
+the product after the step is at most \(1-h/2\), since
+\(|q\cdot b|<4\). For the other rows it is at most
+\(1-h\mu/8\). Both inward margins are at least \(\beta^3/32=\gamma\), since
+\(h,\theta,\alpha_{14}\ge\beta\).
+\end{proof}
+
+\begin{lemma}\label{lem:tubes}
+Let \(L\le2+\varepsilon\), \(0<\tau\le1/16\), and
+\(0<\varepsilon\le\tau^2/64\). If all sixteen signs miss a boundary
+point, at least three of its coordinates are within \(\tau\) of
+\(\{-1,0,1\}\).
+\end{lemma}
+\begin{proof}
+Use a matching sign \(s\) and take \(q\in F_x\) with \(s\cdot q\le0\).
+In the preceding mass notation \(1\le M_+\le1+\varepsilon/2\) and
+\(M_-\ge M_+\). The sum of positive mass times \(1-u_i\) and negative
+mass times \(u_i\) is \(M_+-1\le\varepsilon/2\). Hence for some
+distinct \(i,j\), \(1-u_i\le\varepsilon/2\) and \(u_j\le\varepsilon/2\).
+If these are the only two close coordinates, use both choices of sign
+at \(j\). Each gives an active row with signed sum at most zero.
+Now \(\sum z_i u_i\ge1-2u_j\ge1-\varepsilon\), so both masses are at
+least \(1-\varepsilon\) and the same deficit sum is at most
+\(3\varepsilon/2\). All positive mass outside \(i\) and all negative
+mass outside \(j\) are bounded separately by \(3\varepsilon/(2\tau)\).
+Each row therefore has the prescribed positive sign at \(i\) and
+negative sign at \(j\) in its signed coordinates, with both magnitudes
+at least \(1-\varepsilon-3\varepsilon/(2\tau)>9/10\).
+Restoring the signs gives a two-row minor of magnitude greater than
+\(2(9/10)^2>1\).
+\end{proof}
+
+\begin{theorem}\label{th:effective}
+In every optimal frame, \(L\le2+\delta_0\) implies \(I(K)\le28\), with
+the explicit rational \(\delta_0\) in \eqref{eq:delta-explicit}.
+All sixteen sign labels can be retained.
+\end{theorem}
+\begin{proof}
+It suffices to handle \(L=2+\varepsilon>2\).
+Put \(P_0=P\cap2C\) and \(K_0=P_0^\circ\).
+The axes remain in \(P_0\) and its determinants remain bounded by one.
+Polarity gives
+\[
+ K\subset K_0\subset(1+\varepsilon/2)K,\qquad Q/2\subset K_0 .
+\]
+Take \(\tau=\gamma/32=\beta^3/1024\). Then
+\(\varepsilon\le\beta^8\le\beta^6/2^{26}=\tau^2/64\),
+since \(\beta\le2^{-13}\).
+There are \(4\cdot3^3=108\) closed tubes obtained by fixing three
+coordinates to within \(\tau\) of specified members of \(\{-1,0,1\}\).
+In the intersection of each nonempty tube with \(K\), choose points
+minimizing and maximizing the remaining coordinate. These at most 216
+anchors all belong to \(K_0\). In the four tubes centred on the
+coordinate axes take the two coordinate vectors \(\pm e_i\).
+The other 104 tubes form 52 antipodal pairs. Choose the extrema
+in one tube of each pair and take their negatives for its partner.
+The three fixed coordinates have distance at most \(\tau<\beta\)
+from the prescribed values. Each antipodal pair contributes at most
+two distinct distances from its free coordinates, and the axis
+tubes contribute none. Thus Lemma~\ref{lem:anchors} applies.
+
+By Lemma~\ref{lem:tubes}, any point \(x\) missed by the signs belongs
+to one of the tubes. A convex combination \(y\) of its two anchors
+has the same free coordinate and \(\|x-y\|_\infty\le2\tau\).
+Use the inward step for an anchor of weight at least \(1/2\), multiplied
+by its weight. This moves \(y\) into \((1-\gamma/2)K_0\).
+The same step moves \(x\) into \((1-\gamma/2+4\tau)K_0\) because
+\(2\tau Q\subset4\tau K_0\). Finally
+\((1-\gamma/2+4\tau)(1+\varepsilon/2)<1\).
+Thus the selected direction illuminates \(x\).
+\end{proof}
 
 \section{When a single exterior edge can be deleted}\label{sec:single}
 
@@ -388,6 +582,49 @@ For \(Z=U,W\), the corresponding two-row minor gives
 For \(\Sigma\le1/2\) use \(W\le1\). On the complementary interval the convex function
 \(\Sigma+1/(2\Sigma)\) is at most \(3/2\) on \([1/2,1]\).
 \end{proof}
+
+\begin{proposition}\label{prop:axial}
+In an arbitrary optimal frame suppose \(2\le L\le5/2\).
+After signs and a permutation write a boundary point as
+\(x=(u,v,A,z)\), where \(0\le u\le v\le1/6,\ 0<v,\ |z|<v,\ A\ge0\).
+If both lines through \((0,1,1,1)\) and \((0,1,1,-1)\) miss \(x\),
+their two active blockers have a coordinate minor of magnitude at least
+\[
+ \frac{2s_0}{1-(z/v)^2},\qquad s_0=1-\frac{u}{v}(L-2).
+\]
+In particular these lines cover the indicated points for \(L<5/2\).
+At \(L=5/2\) they still suffice unless \(u=v\) and \(z=0\).
+\end{proposition}
+\begin{proof}
+Write the two blockers as \((a,s-c,c,\pm s)\) and set
+\(w=1-c\). Incidence gives \(Ac\ge1-u-v-|z|\ge1/2\), so
+\(1/2\le c\le1\). The norm bound gives \(a+2c\le L\), by the triangle
+inequality on \(s-c\) and \(s\). Consequently
+\[
+ (1\pm z/v)s\ge s_0+Hw,\qquad H=(1-v-2u)/v\ge3 .
+\]
+Indeed, substitute \(a\le L-2c\) in the incidence and use \(Ac\le c\).
+Both denominators \(d_\pm=1\pm z/v\) are positive. Since \(|s|\le1\),
+\(\min d_\pm\ge s_0\ge1/2\), and
+\(s_0\max d_\pm/\min d_\pm\le2-s_0\le3/2\).
+In particular \(Hc_\pm\ge s_0\max d_\pm/\min d_\pm\).
+In the minor on the last two columns this yields
+\begin{align*}
+ c_+s_-+c_-s_+
+ &\ge s_0(1/d_-+1/d_+)\\
+ &\quad+w_-(Hc_+/d_--s_0/d_+)
+       +w_+(Hc_-/d_+-s_0/d_-),
+\end{align*}
+whose last two terms are nonnegative. The first is the stated bound.
+A minor of magnitude greater than one is impossible.
+\end{proof}
+
+For example, at \(L=111/50\) and
+\(x=(10^{-5},10^{-5},1,0)\), the two lines each admit a blocker
+under the individual coordinate and norm caps, while
+the required joint minor is at least \(39/25\). To see the individual
+feasibility, take \((11/50,-11/50,1,\pm39/50)\). Each row has norm
+\(111/50\) and incidence one at \(x\).
 
 \begin{theorem}\label{th:one}
 Let \(L>2\). If three coordinates of some polar point have absolute
@@ -550,8 +787,8 @@ The centres require a separate check. Axis centres retain options
 mixed option. For a deletion of two pairs it suffices that the two
 coefficients of \(p\) on the undeleted indices sum to more than one.
 The only positive square centre that might lose an option at both
-of its complementary indices is then outside \(K\). For three or
-four deletions below, every positive square centre is outside.
+of its complementary indices is then outside \(K\). For the deletions in
+Theorem~\ref{th:gold}, every positive square centre is outside.
 
 The retained \(e_h+e_i-e_d\) at step \(B\) has residual norm
 \(A+C_0+z\), with nonzero magnitudes \(C_0,B+z\). Thus
@@ -832,7 +1069,7 @@ This equivalence follows by taking their average. The same criterion
 first discards any entire \(X\) without a point satisfying the strict
 tests. This treatment of boundary faces requires no tolerance.
 
-\begin{proof}[Proof of the upper end of Theorem~\ref{th:main}]
+\begin{proof}[Proof for \(L\ge\high\)]
 For \(k=1,2,3,4\), place the deficit \(4-T\) equally in the last
 \(k\) coordinates of \({\bf1}\). These four points are the vertices
 of the ordered simplex, as follows by taking successive differences of the nondecreasing
@@ -881,6 +1118,208 @@ when those inequalities exclude all six orders of the other indices.
 The exact recursion has 120 leaves of maximum depth 17. Its verifier
 constructs the entire tree from the stated stopping test. Thus no
 noncorner point is exclusive to the prescribed edge.
+\end{proof}
+
+\subsection{Keeping the polar norm cap}
+
+A scaled normal of coordinate sum \(T\) is useful on a band
+\(T\le L\le B_0\): every other normal still has norm at most \(B_0\).
+This allows a larger number of edge pairs to be removed together.
+For instance, at \(p=(984,951,616,616)/1000\) with \(L\le159/50\), the tests below permit
+removal of all four positive edge lines. Their three replacements can be
+chosen through \((3,3,3,4),(3,3,4,3),(1,1,4,4)\).
+We give the full parameter and boundary tests, including the cases of
+equality at an axis centre.
+
+Let \(J\) be the nonempty set of deleted free axes. For a cell of
+normals of sum \(T\), require \(T-2p_d>1\) for each \(d\in J\).
+Also require \(p_i+p_j>1\) whenever both indices complementary to
+\(i,j\) belong to \(J\). These conditions handle the exterior edges
+and square centres as in Section~\ref{sec:merger}. Write
+\(\ell_k=\max(0,\min p_k)\), and form the outer polar polytope
+\[
+ Y=\{q:\|q\|_\infty\le1,\quad \|q\|_1\le B_0,\quad
+                 \ell_jq_i-\ell_iq_j\le1\quad(i\ne j)\}.
+\]
+For \(q_i\ge0\ge q_j\) the last inequality follows from the minor with
+the scaled normal. For equal signs the coordinate bounds suffice, and
+for \(q_i\le0\le q_j\) the left side is nonpositive.
+The polytope \(Y\) contains the entire actual polar.
+
+For \(d\in J\) and an order \(h,i,j\) use \eqref{eq:chamber},
+\eqref{eq:mixed} and the primal bound from summation in successive
+gaps above. If \(j\notin J\), impose \(A+C_0-z>1\).
+If \(j\in J\) and \(i\notin J\), impose \(A+B-z>1\).
+If only \(h\) is available for omission, the step \(C_0\) gives
+\(A+B-z\ge1\). Equality can end at \(e_h\) for \(x=(1,B,B,B)\)
+in this order, so this last inequality is weak. At such an exceptional
+point every active \(q\) has
+\(\sum q_i=q_h+(1-q_h)/B\ge1\).
+If a chosen line through \(b\) satisfies
+\(\sum_i|b_i-t|<t\) for some \(t>0\), it illuminates this entire
+exceptional set and the strict test is valid again. With no positive
+omission available retain just \eqref{eq:mixed}. Write \(X\) for the
+closed primal polytope so obtained, with its strict tests recorded.
+
+\begin{lemma}\label{lem:sections}
+Let \(b\) range over the remaining edge lines and the proposed
+replacement lines. A missed point in the strict part of \(X\)
+requires, for each \(b\), a vertex \(v_b\) of \(Y\cap b^\perp\) with
+\(v_b\cdot x\ge1\). If no such selection exists, the lines cover
+the chamber.
+\end{lemma}
+\begin{proof}
+A missed line supplies \(q\in F_x\) perpendicular to \(b\).
+Maximizing \(x\) on the whole section proves the vertex assertion.
+Intersect the current primal polytope in turn with each of the
+half-spaces \(v_b\cdot x\ge1\) for a line under consideration.
+An empty strict part discards that branch. Testing another line on
+every surviving branch exhausts the possibilities.
+\end{proof}
+
+\begin{proposition}\label{prop:band}
+In a centre-preprocessed frame \(31/10\le L\le159/50\) implies
+\(I(K)\le30\).
+\end{proposition}
+\begin{proof}
+Use \(T=31/10,\ B_0=159/50\) and the same longest-edge bisection
+and tie rule as above. The certificate has 226 parameter leaves.
+Forty pass the scalar single-deletion test. On the other 186 leaves
+delete all four positive edge lines and add at most three rational
+lines. Lemma~\ref{lem:sections} excludes every primal order. There
+are 525 branching steps in the line tests, with at most four successive
+steps in a chamber.
+
+For the exact vertex calculation, start \(Y\) at the coordinate
+cube and clip by each inequality. A new vertex is an old vertex on
+the retained side or the intersection with a crossing edge. Endpoints
+span an edge precisely when the common active hyperplanes have rank
+at least three, since the smallest face containing them then has
+dimension one. In homogeneous integer coordinates a cut with signed
+numerators \(s>0>t\) at \(u,v\) gives the vertex \(sv-tu\), divided
+by its common factor. The same procedure gives the section by
+\(b^\perp\) and the primal cuts. For each closed cell or equality
+face, a point meeting all strict tests exists exactly when every test
+has a strict witness among its vertices. Their average is such a point.
+Thus all equality faces are included. Lemma~\ref{lem:tree} handles
+the cube corners.
+\end{proof}
+
+\subsection{Two simultaneous polar blockers}
+
+A section test may find possible blockers of two lines separately
+when every pair violates a coordinate minor. The following way of
+bounding the two sets of possible blockers retains their dependence
+on the same primal chamber. It applies to any convex body in the
+given frame.
+
+\begin{lemma}\label{lem:caps}
+Let \(Y_b=Y\cap b^\perp\), and let \(X\) be a nonempty closed primal
+cell with its strict linear tests. Form a finite set \(D_b\) as follows.
+For each vertex \(v\) of \(X\) with \(\max_{Y_b} q\cdot v>1\), include
+all vertices of \(Y_b\cap\{q:q\cdot v\ge1\}\). Also include any vertex
+\(z\) of \(Y_b\) for which \(\max_X z\cdot x=1\) and its maximizing
+face has a point satisfying all strict tests. If \(q\in Y_b\) has
+incidence one at a strictly admissible \(x\in X\), then
+\(q\in\conv D_b\).
+\end{lemma}
+\begin{proof}
+If \(q\) belongs to one of the indicated caps, its vertices suffice.
+Otherwise, write \(x\) as a convex combination of vertices \(v\)
+with positive weights. For each of them \(q\cdot v\le1\), and equality
+of the average forces equality throughout. The maximum of \(q'\cdot v\)
+on \(Y_b\) is then exactly one. Every vertex \(z\) of the smallest
+face of \(Y_b\) containing \(q\) also has \(z\cdot v=1\) for these
+\(v\), and hence \(z\cdot x=1\). If \(\max_X z\cdot x>1\), such a
+\(z\) belongs to a cap and, being an original vertex, is a cap vertex.
+Otherwise it is one of the added equality vertices. Their convex
+hull contains \(q\).
+\end{proof}
+
+For two missed lines the true blockers belong to the corresponding
+convex hulls. If one signed coordinate minor of order two is greater
+than one on every pair of generators, bilinearity gives a
+contradiction. The same argument with a three-row minor uses the
+scaled polar row as its third row and tests every vertex of the
+polar parameter cell. Each of the three variables enters linearly.
+The certificate may subdivide \(X\) by complementary closed coordinate
+half-spaces before applying either test. A successful test on all
+children covers the parent.
+
+\begin{proposition}\label{prop:boxes}
+Let \(p\) be a nonnegative polar row in a centre-preprocessed frame
+with \(L\le31/10\). In each row of the following table suppose
+\(\sum p_i=T\) and \(p_1,p_2,p_3\) belong to the listed closed
+intervals. Then \(I(K)\le30\).
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(T\) & \(p_1\) & \(p_2\) & \(p_3\)\\
+\midrule
+\(299/100\)&\([197/200,1]\)&\([197/200,1]\)&\([49/100,51/100]\)\\
+\(14/5\)&\([49/50,1]\)&\([49/50,1]\)&\([39/100,41/100]\)\\
+\(5/2\)&\([49/50,1]\)&\([49/50,1]\)&\([6/25,13/50]\)\\
+\(3\)&\([9/10,23/25]\)&\([3/4,77/100]\)&\([3/4,77/100]\)\\
+\(3\)&\([19/20,97/100]\)&\([22/25,9/10]\)&\([69/100,71/100]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+Set \(p_4=T-p_1-p_2-p_3\); take the eight affine images of the box
+corners. For the first three rows remove \(a_3,a_4\) and their
+opposites, and add the line \(\R(2,2,1,1)\). For the last two rows
+delete \(a_4\) and its opposite. Check the exterior edges and the
+square centres at each box corner. The rational subdivision in the
+supplement tests all orders using Lemmas~\ref{lem:sections}
+and~\ref{lem:caps}. Its terminal pieces comprise 72 single-section
+exclusions, 518 two-row minor exclusions and 76 three-row minor
+exclusions. Lemma~\ref{lem:tree} completes the cover.
+\end{proof}
+
+\subsection{The uniform band from simultaneous blockers}\label{sec:jointband}
+
+The scalar test extends below three when the deleted axis is the smallest.
+For \(5/2<T\le31/10\) we have \(g=p_4\le T/4\). Each pair of the
+other coefficients sums to at least \(2(T-1)/3>1\), and
+\(T-2g>1,\ T>3(1+g)/2\). In the ordered primal simplex these are
+exactly the strict inequalities needed to exclude the two vertices
+\((1,1,0),(1,1,1)\) in the cut preceding \eqref{eq:c}, and to
+make the incidence at the diagonal intercept strictly less than one.
+The remaining vertices and the derivation of \eqref{eq:c} are unchanged.
+
+\begin{proof}[Completion of the upper estimate in Theorem~\ref{th:main}]
+Use the following successive closed parameter bands. The first count
+is the number of leaves settled by the preceding scalar or balanced
+criteria, including Corollary~\ref{cor:third}. Column \(k\) counts
+leaves deleting \(k\) positive edge pairs and adding at most \(k-1\)
+lines.
+\begin{center}
+\begin{tabular}{ccrrrrr}
+\toprule
+\(T\)&\(B_0\)&Earlier criteria&\(k=1\)&\(k=2\)&\(k=3\)&\(k=4\)\\
+\midrule
+\(299/100\) & \(31/10\) & 18 & 81 & 16 & 179 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Scale a maximizing normal to sum \(T\), retaining the true cap \(B_0\)
+on all blockers. The four deficit vertices used earlier still enclose
+the ordered nonnegative parameters when \(T<3\): the last coordinate
+of the first vertex can then be negative, but each actual point has
+the same convex representation by successive deficit differences.
+Only nonnegative coordinate lower bounds enter \(Y\).
+On each leaf check the exterior and centre conditions and every
+primal order for every deleted axis. Each spatial split at \(m/16384\)
+uses both closed half-spaces. Terminal leaves pass a single-section
+test or a signed minor test from Lemma~\ref{lem:caps}. Tests on a
+lower-dimensional maximizing face use the strict-witness criterion
+of Proposition~\ref{prop:band}. Thus each parameter is covered with at
+most fifteen lines. Lemma~\ref{lem:tree} includes the corners without
+a change in count. Proposition~\ref{prop:band} and the proof above
+\(159/50\) extend the last band to all larger \(L\).
+The arbitrarily small shears of Section~\ref{sec:frame} give the
+assertion for strict inequality in any optimal frame.
 \end{proof}
 
 \section{What a choice of exterior edges can force}\label{sec:examples}
@@ -1438,35 +1877,14 @@ optimality of the coordinate frame.
 
 \section{The interval still to be covered}
 
-The two uniform assertions leave the interval \(2+\delta<L<\high\)
-in a centre-preprocessed frame, with the additional subclasses above
-removed. The lower proof also preserves the sixteen sign labels and
-at most six supplementary pairs on its neighbourhood by taking the cover
-of the limiting body in the compactness argument. A numerical value
-of \(\delta\) would require quantitative control of these covers.
+The two uniform estimates leave \(2+\delta_0<L<\bandend\) in a
+centre-preprocessed frame, after removing the additional subclasses
+proved above. The lower estimate uses all sixteen unchanged sign
+directions. The upper estimate chooses the deleted edges and their
+replacements from the polar coordinates. Neither estimate assumes
+that the body is a polytope.
 
-An effective, though potentially very large, way to specify a rational
-lower-end increment follows from the finite templates in
-Theorem~\ref{th:closed}. For each integer \(n\) take all signed
-permutations of these templates, together with their original signs,
-at perturbation sizes \(2^{-1},\ldots,2^{-n}\). Failure of every
-listed family by some optimal body with \(L\le2+2^{-n}\) is one finite
-real algebraic feasibility question. For each family use one primal
-point in \(Q\). For each of its lines use a polar row perpendicular to
-that line with incidence one at that point. Impose all cross-slab
-inequalities between these points and rows, the norm cap on the rows,
-and the determinant bounds on every four rows after appending the axes.
-Conversely the absolute convex hull of the polar rows and axes
-realizes any feasible system, since all primal points are in the
-cube. If every finite system
-were feasible, a Hausdorff-convergent subsequence of realizing bodies
-would have \(L\le2\). Its certificate family works for some fixed
-dyadic size, and then works throughout a neighbourhood, which is
-impossible along that subsequence. Hence the first infeasible \(n\)
-exists and can in principle be found by real quantifier elimination. The value \(2^{-n}\) is an admissible increment. No evaluation of that procedure
-is used in the bounds of this paper.
-
-One sufficient remaining assertion is that each still-uncovered body
+A sufficient assertion for an improvement of the general bound is that each remaining body
 has two exterior edge pairs for which the other fourteen midpoint
 lines and one further line illuminate its noncorner boundary.
 Lemma~\ref{lem:tree} would include the corners. The two prescribed
@@ -1526,13 +1944,95 @@ specified pair and common orientation. A line serving different
 positive-side points with opposite orientations has a weaker requirement.
 \end{proof}
 
+\begin{corollary}\label{cor:diameter}
+In the setting of Proposition~\ref{prop:finite}, let \(X\) be the
+positive residual set. If a common oriented replacement fails, there
+are \(x,y\in X\) with \(\|x-y\|_K\ge5/4\), where
+\(\|z\|_K=\max_{q\in P}q\cdot z\). More generally, one line suffices
+if representatives of the residual antipodal pairs can be chosen to
+have diameter strictly less than \(5/4\) in this norm.
+\end{corollary}
+\begin{proof}
+Close the chosen set of representatives; this preserves its diameter.
+If its active faces admit no common positive functional, compactness
+and Carath\'eodory give \(n\le5\) active pairs \(q_i\cdot x_i=1\)
+and positive weights \(\lambda_i\) with
+\(\sum\lambda_i=1,\ \sum\lambda_i q_i=0\). Then
+\[
+ 1=\sum_{i<j}\lambda_i\lambda_j(q_i-q_j)\cdot(x_i-x_j)
+ \le\bigl(1-\textstyle\sum_i\lambda_i^2\bigr)
+       \max_{i,j}\|x_i-x_j\|_K .
+\]
+Use \(\sum_i\lambda_i^2\ge1/n\). A common functional for the chosen
+representatives gives a line for both orientations.
+\end{proof}
+
+\begin{proposition}\label{prop:swapped}
+Let \(p=(u,v,g_3,g)\) be a decreasing nonnegative maximizing row with
+\(L>2\) and \(g>0\), and put \(M=u+v\). Suppose the third and fourth
+positive edge lines have been removed. Let \(x=(s,t,r,z)\) be a
+positive residual point with \(|z|<\min(s,t,r)\). For another residual
+point \(y\) write \(\pi x=(s,t,z,r)\) and \(d=\|y-\pi x\|_\infty\).
+If \(d\le1/L\) and \(x,y\) have no common oriented illuminating vector,
+then
+\begin{equation}\label{eq:swapgap}
+ r\ \ge\ g+\frac1L-
+ \left(\frac{4M}{M-1}+\frac{gL}{2}\right)d .
+\end{equation}
+Thus an exactly swapped pair has a common oriented vector whenever
+\(g+1/L>1\). In particular this holds for every balanced maximizing
+row \(p=(L/4){\bf1}\), since \(L/4+1/L-1=(L-2)^2/(4L)>0\).
+\end{proposition}
+\begin{proof}
+Put \(a=(r+z)/2,\ b=(r-z)/2,\ \eta=Ld/(r-z)\).
+For \(q\in F_x\), comparison with \(y\in K\) gives
+\(h=q_3-q_4\ge-\eta\). The retained mixed line through
+\(e_1+e_3-e_4\) has a blocker with \(q_1=-h\). Write \(k=q_3+q_4\).
+The norm cap gives \(k\le L-|q_2|-h\). Its incidence at \(x\) yields
+\[
+ 1=tq_2+ak+(b-s)h
+ \le aL+(t-a)_+-(s+z)h
+ \le aL+(t-a)_++2\eta .
+\]
+The line through \(e_2+e_3-e_4\) gives the same bound with \(s\) in
+place of \(t\). If \(aL+2\eta<1\), then
+\(s,t\ge1-(L-1)a-2\eta\). Since \(g_3\ge g\) and \(b>0\), this gives
+\[
+ 1\ge p\cdot x\ge M-L(M-1)a-2M\eta .
+\]
+As \(M\ge L/2>1\), we obtain
+\(a\ge 1/L-2M\eta/[L(M-1)]\). This bound also holds if
+\(aL+2\eta\ge1\).
+
+Failure of a common oriented vector for two points implies that
+\(F_x\) meets \(-F_y\). Indeed a convex dependence between the two
+convex faces gives opposite proportional rows, and both have polar
+gauge one. For such a row \(q\), \(q\cdot(x-y)=2\), so
+\((r-z)(q_3-q_4)\ge2-Ld\). Now \(q_3-q_4\le2\) and
+\(g(q_3-q_4)\le1\). The latter follows from the minor with \(p\)
+for opposite signs and from the coordinate cap otherwise. It follows
+that \(r-z\ge1/2\), \(\eta\le2Ld\), and \(b\ge g(1-Ld/2)\).
+Add this last bound to the estimate for \(a\) to obtain
+\eqref{eq:swapgap}.
+\end{proof}
+
+For example, at \(L=5/2\) with a balanced maximizing row, an oriented
+failure requires \(d\ge4/3325\), since \(r\le1\). This test concerns
+two owners of active normals. A dependence involving three to five
+owners need not contain an opposite pair.
+
 \section*{Verification supplement}
 The accompanying directory contains the integer and rational input
 data and a single entry point, \texttt{verify\_all.py}, using Python
 and its standard library. The tests rebuild the signed contact orbits,
 polygon vertices, finite parameter subdivision, determinant and
 Bernstein calculations, and the vertex incidences of the examples.
-The continuum and perturbation arguments are given in the proofs.
+The new band tests use homogeneous integer coordinates to clip the
+primal cells and polar sections. The scale estimates are checked as
+rational inequalities without constructing the final dyadic
+denominator. The finite checks are exact Python calculations. The
+passage to arbitrary convex bodies and the stability of the strict
+tests are proved in the text.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the
