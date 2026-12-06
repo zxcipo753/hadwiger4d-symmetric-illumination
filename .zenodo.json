@@ -1,11 +1,11 @@
 {
   "title": "Illumination near the half-cube and beyond in dimension four",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "publication_date": "2026-12-06",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "license": "mit",
+  "license": "cc-by-4.0",
   "language": "eng",
   "creators": [
     {
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "Version 2.0.0 lowers the uniform upper endpoint for thirty-direction illumination of origin-symmetric four-dimensional convex bodies (including non-polytopes) from L = 159/50 = 3.18 to L = 299/100 = 2.99 in a centre-preprocessed maximum-determinant frame (and L > 299/100 in any optimal frame), using 302 exact rational parameter cells with simultaneous two- and three-row polar-section determinant tests (including 179 three-to-two mergers and four-to-three mergers on [3.10, 3.18]). At the lower end, it establishes I(K) <= 28 for L <= 2 + delta_0 in every optimal frame with an explicit positive dyadic increment delta_0 = 2^{-8^{N+1}}, N = 105(20^{13}+1), transferring a uniform inward margin from at most 216 tube anchors. Additional exact polar boxes reach L = 5/2, together with analytic minor exclusions and adversarial reconstruction results.",
+  "description": "Version 3.0.0 studies illumination numbers I(K) of general origin-symmetric four-dimensional convex bodies K (including non-polytopes) in a minimum-volume circumscribed cube position, parameterized by L = max_{q in K^circ} ||q||_1. In a centre-preprocessed optimal frame we prove uniform bounds I(K) <= 30 for L >= 14/5 = 2.80 (down from 299/100, using 849 closed rational parameter cells with shared blocking-normal convex combinations across polar minors), I(K) <= 28 for L >= 13/4 = 3.25, and I(K) <= 26 for L >= 33/10 = 3.30 (down from 3 + (5+sqrt(5))/10), with the strict inequalities holding in every optimal frame. Near the half-cube (L = 2), coordinate-tube contact tracking across all 3,519 signed contact orbits improves the uniform lower increment from the nested exponential 2^{-8^{N+1}} to L <= 2 + 10^{-26} for I(K) <= 30 and L <= 2 + 10^{-47} for I(K) <= 28 in every optimal frame. Additional results give I(K) <= 30 up to L <= 2 + 1/64 when the truncated polar has a row with two absolute coordinates at least 511/512 (with graph reductions down to 12 directions), I(K) <= 24 for L <= 2 + 1/24 under coordinate bound 3/4, I(K) <= 28 when a polar row has all four absolute entries at least 7/10, exact coverage of 1765/8356 (21.12%) of the ordered normal slice at L = 27/10, and seven regional boxes down to L = 43/20.",
   "keywords": [
     "illumination number",
     "centrally symmetric convex body",
@@ -27,5 +27,5 @@
     "maximum determinant",
     "parallelotope"
   ],
-  "notes": "Version 2.0.0 lowers the uniform upper illumination threshold I(K) <= 30 from L = 3.18 to L = 2.99 via 302 exact rational cells and simultaneous polar-section minor tests, supplies an explicit positive dyadic increment delta_0 = 2^{-8^{N+1}} for I(K) <= 28 near L = 2 (applicable to arbitrary non-polytopal convex bodies), adds exact polar boxes down to L = 5/2, and includes analytic multi-blocker exclusions."
+  "notes": "Version 3.0.0 lowers the uniform upper thresholds in a centre-preprocessed optimal frame to L >= 14/5 = 2.80 (30 directions, from 2.99), L >= 13/4 = 3.25 (28 directions), and L >= 33/10 = 3.30 (26 directions, from 3+(5+sqrt(5))/10), raises the uniform lower increment in any optimal frame from double-exponential 2^{-8^{N+1}} to 10^{-26} (30 directions) and 10^{-47} (28 directions), improves the four-coordinate polar criterion to 7/10, adds larger-increment subfamily theorems up to L <= 2 + 1/64 and 2 + 1/24, and certifies 1765/8356 (21.12%) of the ordered normal volume at L = 27/10."
 }

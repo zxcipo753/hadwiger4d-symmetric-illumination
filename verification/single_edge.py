@@ -1,4 +1,4 @@
-"""Reproduce the finite parts of the Round 3 arguments with Python's standard library."""
+"""Reproduce the finite single-edge arguments with Python's standard library."""
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
 from math import comb, lcm, prod

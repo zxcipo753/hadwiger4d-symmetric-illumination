@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 title: "Illumination near the half-cube and beyond in dimension four"
-message: "If you use this manuscript or verification suite, please cite it as below."
-type: software
-version: 2.0.0
+message: "If you use this manuscript or exact verification archive, please cite it as below."
+type: article
+version: 3.0.0
 date-released: 2026-12-06
 authors:
   - family-names: Peng

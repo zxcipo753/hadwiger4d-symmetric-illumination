@@ -1,24 +1,38 @@
 # Illumination near the half-cube and beyond in dimension four
 
-**Version 2.0.0** (December 6, 2026)
+**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669))
 
-**Authors:** Qian Peng (`qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)).
+**Current release:** `v3.0.0` (37 pages, dated 6 December 2026)  
+**PDF:** `paper/main.pdf` (SHA-256 `7f83cc5dd4c209c21b52cad916ab33aab2242067688088e475feddfd7424cb2a`)  
+**Verification archive:** `verification.zip` (57 ASCII files, synchronized with `verification/`, SHA-256 `d1a6280190deed964eae15c7b875d6dc160fc0b4ce45de732eeee6f32bbe6b7c`)
 
-## Summary of Main Results
+## Main results
 
-Let $K \subset \mathbb{R}^4$ be an arbitrary origin-symmetric convex body with interior (including non-polytopes), with a minimum-volume circumscribed parallelotope normalized to $[-1,1]^4$ and polar $\ell_1$-radius $L = \max_{q \in K^\circ} \|q\|_1$:
+Let $K = -K \subset \mathbb{R}^4$ be a centrally symmetric convex body with interior (including non-polytopes), placed so that the coordinate cube $[-1,1]^4$ is a minimum-volume circumscribed parallelotope, and let $L = \max_{q \in K^\circ} \|q\|_1$.
 
-- **Uniform upper endpoint strictly below 3 (Theorem 1.1):** $I(K) \le 30$ whenever $L \ge 299/100 = 2.99$ in a centre-preprocessed frame (or $L > 299/100$ in any optimal frame), improving from $159/50 = 3.18$. Certified across 226 leaves on $[3.10, 3.18]$ (including 186 four-to-three mergers) and **302 exact parameter cells** on $[2.99, 3.10]$ (81 single deletions, 16 two-to-one mergers, 179 three-to-two mergers, 8 four-to-three mergers, and 18 scalar deletions; 5,492 single-section, 10,313 two-row minor, and 1,167 three-row minor tests).
-- **Explicit quantitative lower endpoint (Theorem 1.1):** $I(K) \le 28$ whenever $L \le 2 + \delta_0$ in every optimal frame, with explicit positive dyadic increment $\delta_0 = 2^{-8^{N+1}}$, $N = 105(20^{13}+1)$ (uniform inward margin on at most 216 anchors across 108 coordinate-line tubes; note $\delta_0$ is extremely small).
-- **Polar boxes down to $L = 5/2$ & balanced criteria:** Five additional exact polar-coordinate boxes reaching $L = 5/2$ (line $\mathbb{R}(2,2,1,1)$ merging the two smallest-axis pairs), plus $I(K) \le 28$ for $p_4 \ge (5+\sqrt{5})/10$ and $I(K) \le 26$ under the balanced-sum condition.
-- **Analytic exclusions & examples:** Eliminates multi-blocker adversarial candidates via exact reconstruction (forced minor $\ge 39/25$) and establishes an analytic orientation lemma for swapped owners. Unconditional $H_4^s \le 30$ remains open on $2 + \delta_0 < L < 2.99$.
+| Illumination bound | Any optimal frame (lower regime) | Centre-preprocessed optimal frame (upper regime) |
+| --- | --- | --- |
+| **$I(K) \le 30$** | **$L \le 2 + 10^{-26}$** | **$L \ge 14/5 = 2.80$** |
+| **$I(K) \le 28$** | **$L \le 2 + 10^{-47}$** | **$L \ge 13/4 = 3.25$** |
+| **$I(K) \le 26$** | — | **$L \ge 33/10 = 3.30$** |
 
-## Repository Contents
+- All endpoints above include equality (in any optimal frame, strict inequality $L > 14/5$, $L > 13/4$, $L > 33/10$ gives the corresponding upper-regime bound).
+- **Major improvements over `v2.0.0`:** The uniform 30-direction upper endpoint drops from `299/100 = 2.99` to **`14/5 = 2.80`** (849 closed rational parameter cells sharing convex-combination weights across polar minors); the uniform lower increment rises from the nested exponential $2^{-8^{N+1}}$ to **`10^{-26}`** (30 directions) and **`10^{-47}`** (28 directions) via coordinate-tube tracking across all 3,519 signed contact orbits; 28- and 26-direction upper endpoints drop to **`13/4 = 3.25`** and **`33/10 = 3.30`** (down from $3+(5+\sqrt{5})/10 \approx 3.724$).
+- **Larger-increment subfamilies & regional volume:**
+  - For $L \le 2 + 1/64$, if the truncated polar $K^\circ \cap 2B_1^4$ contains a row with two absolute entries $\ge 511/512$, then $I(K) \le 30$ (with further graph-based reductions down to 12 directions).
+  - For $L \le 2 + 1/24$, if every row of norm $> 7/4$ has all absolute coordinates $\le 3/4$, then $I(K) \le 24$ (and with one exempt coordinate, $I(K) \le 28$ for $L \le 2 + 1/320$).
+  - A polar row with all four absolute entries $\ge 7/10$ suffices for $I(K) \le 28$ (improving $(5+\sqrt{5})/10$).
+  - On the lower test slice $L = 27/10 = 2.70$, certified cells cover `1765/8356` (**21.12%**) of the ordered nonnegative normal parameter volume; seven closed boxes extend regional 30-direction coverage down to $L = 43/20 = 2.15$.
+- **Open scope:** The unrestricted four-dimensional centrally symmetric bound $H_4^s \le 30$ remains open; the unresolved general interval is $2 + 10^{-26} < L < 14/5$ outside the certified subfamilies and regions.
 
-- `paper/main.tex` — AMS-LaTeX source (27 pages).
-- `paper/main.pdf` — Compiled preprint (`SHA-256: e10e372c20fcc6b28855af5f12425154bbbf152f8cf86557d8039ff0f51be21b`).
-- `verification.zip` — Self-contained Python 3 standard-library exact rational verification bundle (`unzip verification.zip && python3 -B verification/verify_all.py`; 32 files, peak RSS ~36.4 MiB).
+## Standalone exact verification
+
+`verification.zip` (identical to the extracted `verification/` directory) contains 57 standard-library Python and JSON certificate files using exact integer and rational arithmetic. Run:
+
+```bash
+python3 -B verification/verify_all.py
+```
 
 ## Author contributions and use of AI
 
-Qian Peng and Peiwei Wu conceived the research program, posed the four-dimensional centrally symmetric illumination bound problem, directed the proof strategy, and take full responsibility for the mathematical content of the paper. AI assistants (Codex and Antigravity) contributed substantially to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the optimal-frame four-dimensional illumination questions studied here, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.

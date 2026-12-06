@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,textwidth=6.05in,textheight=8.75in,centering]{geometry}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.9in,centering]{geometry}
 \usepackage{amsmath,amssymb,booktabs,mathtools}
-\usepackage[hidelinks,pdfauthor={Qian Peng and Peiwei Wu},pdftitle={Illumination near the half-cube and beyond in dimension four}]{hyperref}
+\usepackage[hidelinks,pdfsubject={Version 3.0.0},pdfauthor={Qian Peng and Peiwei Wu},pdftitle={Illumination near the half-cube and beyond in dimension four}]{hyperref}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \allowdisplaybreaks[2]
@@ -17,7 +17,8 @@
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\absconv}{\operatorname{absconv}}
 \newcommand{\high}{159/50}
-\newcommand{\bandend}{299/100}
+\newcommand{\thirteenend}{33/10}
+\newcommand{\bandend}{14/5}
 \newcommand{\gold}{r_{\!0}}
 \DeclareMathOperator{\sgn}{sgn}
 \title[Illumination near the half-cube]{Illumination near the half-cube and beyond in dimension four}
@@ -30,23 +31,21 @@ ORCID: \mbox{\href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}}.
 \subjclass[2020]{Primary 52A20; Secondary 52C17}
 \keywords{Illumination number, centrally symmetric convex body, Hadwiger covering problem,
 maximum determinant, parallelotope}
-\date{Version 2.0.0, December 6, 2026}
+\date{6 December 2026}
 \begin{document}
 \begin{abstract}
-Write a minimum-volume circumscribed parallelotope of an origin-symmetric
-four-dimensional convex body \(K\) as \([-1,1]^4\). Let \(L\) be the
-maximum \(\ell_1\)-norm in the polar of \(K\) in these coordinates.
-We give an explicit positive dyadic number \(\delta_0\) for which
-\(L\le2+\delta_0\) implies \(I(K)\le28\) in every optimal frame.
-The proof obtains a common inward margin for at most 216 points and transfers it
-to the boundary portions missed by the cube diagonals. At the upper
-end, \(L\ge\bandend\) suffices for thirty directions in a
-centre-preprocessed frame. Four edge pairs can be replaced by three
-lines on part of the parameter space. Testing two blockers of a single
-exposed face jointly gives further regions reaching \(L=5/2\).
-Balanced polar normals give bounds of twenty-eight and twenty-six.
-Examples with \(L\) arbitrarily close to two show why one cannot simply
-discard a direction associated with an exterior edge.
+After identifying a minimum-volume circumscribed parallelotope of an
+origin-symmetric four-dimensional convex body \(K\) with the cube,
+write \(L=\max_{q\in K^\circ}\|q\|_1\). We prove that
+\(L\le2+10^{-47}\) gives twenty-eight directions and \(L\le2+10^{-26}\) gives thirty in every optimal frame.
+At the larger increment \(1/64\), thirty directions suffice when one row of the polar truncated at norm two has two absolute entries at least \(511/512\). The proof combines sections of a polar polytope with the incidence relations on thin coordinate tubes.
+At the upper end, \(L\ge\bandend\) suffices for thirty directions in
+a centre-preprocessed frame. Projecting a common blocking face to
+an endpoint of a ray permits the simultaneous use of polar minors
+for several deleted edges. A polar point with all four absolute
+coordinates at least \(7/10\) gives twenty-eight directions. The uniform high-norm thresholds in this frame are \(13/4\) for twenty-eight and \(\thirteenend\) for twenty-six.
+Examples arbitrarily close to \(L=2\) show that an exterior edge
+can have an indispensable midpoint direction.
 \end{abstract}
 \maketitle
 
@@ -64,19 +63,16 @@ bodies the conjectured bound is known in dimension three \cite{lassak}. In dimen
 reflections \cite{sun}. With central symmetry alone Prymak proves
 \(I(K)\le32\) using the thirty-two edge midpoints of a circumscribed
 four-cube and small changes of their directions \cite{prymak}.
-We study when pairs can be saved in this construction and when
-cube diagonals provide a different cover.
+We study when edge directions can be merged and when cube diagonals suffice.
 
 Let \(Q=[-1,1]^4\) be a minimum-volume circumscribed parallelotope in
 chosen coordinates, let \(P=K^\circ\), and put \(L=\max_{q\in P}\|q\|_1\).
 Thus \(Q/L\subset K\), and \(L\) is the smallest dilation factor with this
 property. The measurement refers to the chosen frame. The illumination
-number itself is affine invariant. The centre condition used for the
-large-\(L\) results is specified in Section~\ref{sec:frame}.
+number itself is affine invariant. Section~\ref{sec:frame} specifies the centre condition.
 
 \begin{theorem}\label{th:main}
-Let \(\delta_0=2^{-8^{N+1}}\), where \(N=105(20^{13}+1)\).
-In every optimal frame \(L\le2+\delta_0\) gives \(I(K)\le28\).
+Put \(\delta_{28}=10^{-47}\) and \(\delta_{30}=10^{-26}\). In every optimal frame \(L\le2+\delta_{28}\) gives \(I(K)\le28\), and \(L\le2+\delta_{30}\) gives \(I(K)\le30\).
 In a centre-preprocessed frame \(L\ge\bandend\) gives \(I(K)\le30\).
 In an arbitrary optimal frame the latter conclusion holds for \(L>\bandend\).
 \end{theorem}
@@ -87,33 +83,37 @@ of these faces gives a cover with sixteen diagonals and six further
 opposite pairs. Six is sharp for this initial family. Just above two,
 even an axis centre can escape all sixteen diagonals. Such a point
 must nevertheless lie in a thin tube around a coordinate line.
-Two extremal points of each tube suffice once their illumination
-margins have been made uniform. The resulting value of \(\delta_0\)
-is explicit and very small.
- 
+Following the free coordinate separates the choices of supplementary
+lines into finitely many rank comparisons and transverse sections
+of the polar. The signed relations at two approximate unit entries
+are included even when a coordinate contact is singular.
+
 For the second assertion, a polar point with large coordinate sum
 separates edges near one corner of \(Q\). Separation alone need not
 make the corresponding directions dispensable. We use inequalities for
 two blocking normals exposed by one point, and explicit replacements
 for two or more edge pairs. The following criteria summarize
-the constructions. In the last four rows use a centre-preprocessed
-frame and write \(p_1\ge\cdots\ge p_4\) for the ordered absolute entries
-of a polar point. Put \(\gold=(5+\sqrt5)/10\).
+the constructions. For upper-end estimates and conditions on a polar
+point use a centre-preprocessed frame. Write \(p_1\ge\cdots\ge p_4\) for the ordered absolute entries
+of a polar point. For the criterion involving \((L-1)/2\), use a maximizing point.
 \begin{center}
 \begin{tabular}{ll}
 \toprule
 Sufficient condition & Upper bound on \(I(K)\)\\
 \midrule
 \(L<2\) & \(16\)\\
-\(L\le2+\delta_0\) & \(28\)\\
+\(L\le2+\delta_{28}\) & \(28\)\\
+\(L\le2+\delta_{30}\) & \(30\)\\
 \(L\ge\bandend\) & \(30\)\\
+\(L\ge13/4\) & \(28\)\\
+\(L\ge\thirteenend\) & \(26\)\\
 \(L>2,\ p_3\ge(L-1)/2\), or \(p_3\ge17/20\) & \(30\)\\
-\(p_4\ge\gold\) & \(28\)\\
-\(p_4\ge\gold,\ \sum p_i-2p_1\ge2\gold\) & \(26\)\\
+\(p_4\ge7/10\) & \(28\)\\
+\(p_4\ge7/10,\ \sum p_i-2p_1\ge7/5\) & \(26\)\\
 \bottomrule
 \end{tabular}
 \end{center}
-The last row applies in particular when \(L\ge3+\gold\).
+The last row applies when \(L\ge25/7\). Corollaries~\ref{cor:thirteen} and~\ref{cor:fourteen} give the uniform upper thresholds \(\thirteenend\) for twenty-six directions and \(13/4\) for twenty-eight.
 The general bound provided by these results and \cite{prymak} is
 still thirty-two. The exact finite certificates are included with
 the paper.
@@ -341,134 +341,107 @@ sign labels cannot give an illumination theorem even arbitrarily
 close to \(L=2\). There are eight opposite pairs of sign labels.
 \end{example}
 
-\subsection{A rational increment}
+\subsection{Following the free coordinate}
 
-The obstruction to a numerical margin is that an axial face can acquire
-a new signed coordinate in a limit. We first select scales at which
-the possible signs of near-axial rows are stable. Only finitely many
-primal points need a quantitative estimate. The tube argument below
-explains why this is enough even when the boundary is curved.
+The fourth coordinate of a thin tube can approach a grid point at
+any rate. We keep its distance as a variable in the test on the
+directions. Only half-integer comparisons of four ranks are needed.
+There will be six additional lines for each contact relation.
 
-Set
-\begin{equation}\label{eq:delta-explicit}
- \begin{gathered}
- N=105(20^{13}+1),\qquad a_i=2^{-8^{i+1}}\quad(0\le i\le N),\\
- \beta=a_{N-1},\qquad \gamma=\beta^3/32,\qquad \delta_0=a_N=\beta^8 .
- \end{gathered}
+Use the clipping \(P_0=P\cap2C\). For \(L=2+\varepsilon>2\), every
+\(q\in P\) gives \(q'=2q/L\in P_0\), and \(K\subset P_0^\circ\).
+At \(x\in\partial K\) a row \(q\in F_x\) has
+\(q'\cdot x=2/L\ge1-\varepsilon/2\). Set
+\begin{equation}\label{eq:tubescale}
+ \rho=2^{-95},\qquad \theta=\rho/128,\qquad
+ \tau=\theta\rho^2/256,\qquad \varepsilon\le\tau/32=2^{-305}.
 \end{equation}
-The formula specifies a rational number without an existence parameter.
-It is far smaller than the parameter intervals in the upper-end estimates.
 
-\begin{lemma}\label{lem:anchors}
-Suppose \(C\subset K_0\subset Q\) has an optimal coordinate frame and
-\(P_0=K_0^\circ\subset 2C\). Fix finitely many points of \(K_0\) such that at most 104 distinct
-values of \(\min(|x_i|,1-|x_i|)\) lie in \([\beta,a_0]\) among their
-coordinates. The sixteen sign labels and at most six further opposite pairs give each
-point a positive step into \((1-\gamma)K_0\).
+\begin{lemma}\label{lem:contactsizes}
+For \(P_0\) there is a legal signed contact relation \(G\) with the
+nine possibilities per unordered pair of Theorem~\ref{th:closed}.
+There are numbers \(R=36^{-k}/16\), \(0\le k\le6\),
+\(a=R/32\) and \(\eta=a^2/64\) with the following properties.
+\begin{enumerate}
+\item Two absolute entries greater than \(1-R\) in a row of \(P_0\)
+record their relative sign in both orders.
+\item A row with \(q_i\ge1-\eta\) and \(\sigma q_j\ge a\) records
+\(\sigma\in G_{ij}\).
+\item Suppose \(x\in K\), and let \(I\subset N\subsetneq\{1,2,3,4\}\).
+Fix signs on \(N\) agreeing with \(x\). Suppose that
+\(|x_i|\ge1-h\) on \(I\) and \(|x_i|\le h\) off \(N\), where
+\(h\le2\theta+\tau\). The first sign test of Theorem~\ref{th:closed}
+cannot reject \(x\) using \(i,j\in I\).
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-For each coordinate of each specified point record
-\(\min(|x_i|,1-|x_i|)\). Divide the first \(N\) scales into 105
-blocks of \(20^{13}+1\) consecutive indices. Their closed ranges in
-\(\mathbb R\) are disjoint. At least one range contains none of the
-recorded numbers.
+For each signed unordered pair minimize
+\(\max(1-q_i,1-\sigma q_j)\) on \(P_0\).
+At most one sign per pair has minimum below \(1/16\), since two
+contrary witnesses give a minor of magnitude at least \(2(15/16)^2\).
+One of the seven disjoint open intervals \((R/36,R)\) therefore
+contains no minimum. Record reciprocal arrows for minima at most
+\(g=R/36\). For each \(i\), take the six maxima of \(\sigma q_j\)
+on \(P_0\cap\{q_i\ge1-\eta\}\). Divide \([15a/16,a]\) into seven
+equal intervals. One has no maximum in its interior. Record an arrow
+when the maximum exceeds its midpoint. Each recorded maximum exceeds
+every unrecorded one in its row by at least \(a/112\).
 
-For two indices \(r<t\) in this block, record \((i,j,\sigma)\), with
-\(i\ne j\) and \(\sigma=\pm1\), if some \(q\in P_0\) satisfies
-\[
- q_i\ge1-a_t,\qquad \sigma q_j\ge a_r .
-\]
-Write \(G(r,t)\) for the set of triples. If one index interval contains
-another, its recorded set is contained in that of the smaller interval.
-Each set has one of the nine types of Theorem~\ref{th:closed} on each
-unordered coordinate pair. Indeed, contrary signs in opposite orders
-would give a minor of magnitude at least
-\((1-a_t)^2+a_r^2>1\), since \(a_t\le a_r^8\).
-In particular at most twelve triples are recorded.
+The union is legal. Contrary ordinary arrows in reverse orders give
+a minor at least \((1-\eta)^2+(15a/16)^2>1\).
+An ordinary arrow opposite a reciprocal one gives at least
+\((1-g)(1-\eta+15a/16)>1\).
+For the third assertion, orient a favourable witness at \(i\) by
+the sign of \(x_i\). A reciprocal arrow gives scalar product at
+least \(2(1-h)(1-g)-2g>1\). For an ordinary arrow, at most one
+other coordinate in \(N\setminus\{i,j\}\) contributes adversely.
+Its magnitude is bounded by an unrecorded maximum. The recorded
+maximum at \(j\) gives scalar product at least
+\(1+a/112-\eta-6h>1\). This contradicts \(x\in P_0^\circ\).
+\end{proof}
 
-There are twenty-one indices in the selected block for which all pairs
-record the same set \(G\). To see this, split the index interval into
-twenty equal subintervals. If all twenty sets agree with the set of the
-whole interval, the twenty-one endpoints work by containment. Otherwise
-pass to a subinterval with a strictly larger set and repeat. Thirteen
-successive strict increases are impossible. The initial interval has
-length \(20^{13}\), so every required split is integral. Denote the
-twenty-one decreasing scales by \(\alpha_0,\ldots,\alpha_{20}\), and put
-\[
- H=\alpha_0,\qquad h=\alpha_{20},\qquad
- \theta=\alpha_{18},\qquad \mu=\theta\alpha_{14}/4.
-\]
-Every adjacent pair satisfies \(\alpha_{i+1}\le\alpha_i^8\) and
-\(H\le1/256\). Realize the certificate of Theorem~\ref{th:closed}
-for \(G\), using boost size \(\theta\).
+Call disjoint nonempty supports \((A,B)\) \emph{admissible} for a sign
+\(s\) if they satisfy the singleton arrow requirements in the second
+test of Theorem~\ref{th:closed}. A weight vector \(w\) separates these
+supports if \(\min_A w\ge\max_B w\) and \(w\) is nonconstant on
+\(A\cup B\).
 
-Fix one anchor \(x\), and put \(u_i=|x_i|\).
-Take \(U=\{i:1-u_i\le h\}\), \(Z=\{i:u_i\le h\}\) and \(D=Z^c\).
-Every coordinate outside \(U\) has \(1-u_i\ge H\) and every coordinate
-in \(D\) has \(u_i\ge H\). A stratum rejected by the first sign test in
-Theorem~\ref{th:closed} cannot occur. Indeed take its witness from
-\(G(\alpha_0,\alpha_{20})\), where the two scales indicate their
-indices. Orient the row by the sign of \(x_i\). Its contributions at
-\(i,j\) sum to at least \((1-h)^2+H^2\). Each other coordinate in
-\(D\) contributes at least \(-\alpha_2\), by the absence of the adverse
-triple at scales \(\alpha_2,\alpha_3\). Coordinates in \(Z\) cost at
-most \(4h\) in total. The resulting product exceeds one because
-\(8H^8<H^2\).
+\begin{lemma}\label{lem:roundmass}
+Write \(z_i=s_iq'_i\) for a row of \(P_0\). Suppose \(m,n\) are
+probabilities on disjoint coordinate sets \(U,Z\), respectively, and
+\(\|z-(m-n)\|_1\le\rho\). There is an admissible pair in \(U,Z\).
+If half-integer weights of range at most seven separate every
+admissible pair in \(U,Z\), then \(w\cdot(m-n)\ge\eta/8\).
+\end{lemma}
+\begin{proof}
+If both largest masses are at least \(1-R/2\), their actual entries
+exceed \(1-R\) in magnitude. Use the reciprocal arrow and the two
+singleton supports. Their half-rank gap loses at most \(7R\) on
+restoring the two tails, leaving at least \(1/2-7R\).
+If both tails have mass at least \(\eta/2\), each support consists
+of exactly two entries, by disjointness in four coordinates.
+All four masses are at least \(\eta/2\), so a separating half-rank
+difference gives at least \(\eta/4\).
 
-Consequently the certificate supplies a sign completion \(s\) on \(D\)
-and either the sign alone or the compatible weights \(w_i\in\{0,1\}\).
-A sign alone is used when no support pair survives for that completion.
-This also covers empty \(U\) or \(Z\). When both are singletons, choose
-a sign on \(Z\) whose required sign is absent in at least one direction,
-using the nine-type restriction. These are all cases outside the
-enumeration \(|U|+|Z|\ge3\). Let \(b_i=s_i(1+\theta w_i)\), with
-\(w=0\) for the sign alone.
-
-We claim \(q\cdot b>\mu\) whenever \(q\in P_0\) and \(q\cdot x\ge1-h\).
-Suppose instead that \(q\cdot b\le\mu\). Write \(z_i=s_iq_i\) and denote
-the total positive and negative masses by \(M_+,M_-\).
-Then \(M_++M_-\le2\), \(M_+-M_-\le3\theta\), and
-\(\sum z_i u_i\ge1-5h\), since the completion can disagree with \(x\)
-only on \(Z\). It follows that
-\begin{gather*}
- 1-5h\le M_+\le1+3\theta/2,\qquad M_-\ge1-4\theta,\qquad
- M_+-M_-\ge-10h,\\
- \sum_{z_i>0}(1-u_i)z_i+\sum_{z_i<0}u_i|z_i|\le3\theta .
-\end{gather*}
-Among the five disjoint closed intervals
-\([\alpha_{j+2},\alpha_j]\), \(j=2,5,8,11,14\), one contains none
-of the four magnitudes \(|q_i|\). Write its three scales as \(a,b',c\)
-in decreasing order. Keep in \(A,B\) the positive and negative entries
-of magnitude at least \(a\), respectively. Discarded entries have
-magnitude below \(c\). Both sets are nonempty. The last display and
-\(Ha>3\theta\) imply \(A\subset U\) and \(B\subset Z\).
-If either support is a singleton, its entry has magnitude at least
-\(1-4\theta-4c\ge1-b'\). Each entry in the opposite support has
-magnitude at least \(a\). Thus the required directed signs are recorded
-at scales \(a,b'\), with precisely the signs in the second test of
-Theorem~\ref{th:closed}. This rules out the sign-alone case.
-
-Let \(J=\{i:w_i=1\}\). If \(A\subset J\) and \(B\not\subset J\),
-then \(\sum_{i\in J}z_i\ge M_+-M_-+a-4c\).
-If \(A\cap J\ne\varnothing\) and \(B\cap J=\varnothing\), this
-sum is at least \(a-4c\). One of the alternatives holds by the binary
-weight certificate. Thus
-\[
- q\cdot b\ge-10h+\theta(a-4c-10h)>\theta a/4\ge\mu .
-\]
-Here \(4c\le a/8\) and \(10h\le\theta a/8\), using
-\(h\le\theta^8,\ \theta\le a,\ c\le a^8\). This proves the claim.
-
-Use the positive step \(h/8\). For the rows with \(q\cdot x<1-h\),
-the product after the step is at most \(1-h/2\), since
-\(|q\cdot b|<4\). For the other rows it is at most
-\(1-h\mu/8\). Both inward margins are at least \(\beta^3/32=\gamma\), since
-\(h,\theta,\alpha_{14}\ge\beta\).
+Otherwise one tail is less than \(\eta/2\) and the other exceeds
+\(R/2\). Use the dominant singleton on the first side. Its actual
+coordinate has magnitude at least \(1-\eta\). Use the two largest
+entries on the other side, and a third if its mass is at least
+\(65a/64\). Each retained coordinate has actual magnitude at least
+\(a\). All necessary arrows thus belong to \(G\).
+If all entries are retained the gap before restoring the singleton
+tail is at least \(\min(R/4,65a/64)/2\). If a third mass \(u\) is
+omitted, the second largest mass exceeds \(R/2-u\). The two retained
+entries include a favourable half-rank difference, and the omitted
+entry costs at most \(7u\). After restoring the singleton tail the
+gap is at least \(R/4-15u/2-7\eta/2\). In the all-retained case the singleton tail costs at most \(7\eta/2\) as well. The resulting bounds exceed
+\(\eta/8\). The numerical inequalities here and below use
+\(\eta>256\rho\).
 \end{proof}
 
 \begin{lemma}\label{lem:tubes}
 Let \(L\le2+\varepsilon\), \(0<\tau\le1/16\), and
-\(0<\varepsilon\le\tau^2/64\). If all sixteen signs miss a boundary
+\(0<\varepsilon\le\tau/32\). If all sixteen signs miss a boundary
 point, at least three of its coordinates are within \(\tau\) of
 \(\{-1,0,1\}\).
 \end{lemma}
@@ -492,43 +465,474 @@ Restoring the signs gives a two-row minor of magnitude greater than
 \end{proof}
 
 \begin{theorem}\label{th:effective}
-In every optimal frame, \(L\le2+\delta_0\) implies \(I(K)\le28\), with
-the explicit rational \(\delta_0\) in \eqref{eq:delta-explicit}.
-All sixteen sign labels can be retained.
+In every optimal frame, \(L\le2+2^{-305}\) implies \(I(K)\le28\).
+The sixteen unchanged sign directions can be retained.
 \end{theorem}
 \begin{proof}
-It suffices to handle \(L=2+\varepsilon>2\).
-Put \(P_0=P\cap2C\) and \(K_0=P_0^\circ\).
-The axes remain in \(P_0\) and its determinants remain bounded by one.
-Polarity gives
-\[
- K\subset K_0\subset(1+\varepsilon/2)K,\qquad Q/2\subset K_0 .
-\]
-Take \(\tau=\gamma/32=\beta^3/1024\). Then
-\(\varepsilon\le\beta^8\le\beta^6/2^{26}=\tau^2/64\),
-since \(\beta\le2^{-13}\).
-There are \(4\cdot3^3=108\) closed tubes obtained by fixing three
-coordinates to within \(\tau\) of specified members of \(\{-1,0,1\}\).
-In the intersection of each nonempty tube with \(K\), choose points
-minimizing and maximizing the remaining coordinate. These at most 216
-anchors all belong to \(K_0\). In the four tubes centred on the
-coordinate axes take the two coordinate vectors \(\pm e_i\).
-The other 104 tubes form 52 antipodal pairs. Choose the extrema
-in one tube of each pair and take their negatives for its partner.
-The three fixed coordinates have distance at most \(\tau<\beta\)
-from the prescribed values. Each antipodal pair contributes at most
-two distinct distances from its free coordinates, and the axis
-tubes contribute none. Thus Lemma~\ref{lem:anchors} applies.
+Use Theorem~\ref{th:closed} for \(L\le2\). By Lemma~\ref{lem:tubes},
+at a point missed by the signs three coordinates are within \(\tau\)
+of \(0\) or \(\pm1\). Denote the remaining index by \(f\). Round each
+coordinate to the nearest grid value to give \(v\), choosing either
+in a tie. Let \(U,Z\) be its nonzero and zero sets. Both are nonempty
+by the first matching row in the proof of Lemma~\ref{lem:tubes}.
+Put \(d=|x_f-v_f|\le1/2\), \(t=2d/\theta\), and let \(s_f^*\)
+be the sign of \(x_f\), arbitrary at zero.
 
-By Lemma~\ref{lem:tubes}, any point \(x\) missed by the signs belongs
-to one of the tubes. A convex combination \(y\) of its two anchors
-has the same free coordinate and \(\|x-y\|_\infty\le2\tau\).
-Use the inward step for an anchor of weight at least \(1/2\), multiplied
-by its weight. This moves \(y\) into \((1-\gamma/2)K_0\).
-The same step moves \(x\) into \((1-\gamma/2+4\tau)K_0\) because
-\(2\tau Q\subset4\tau K_0\). Finally
-\((1-\gamma/2+4\tau)(1+\varepsilon/2)<1\).
-Thus the selected direction illuminates \(x\).
+There is a further necessary test when \(t>\rho\). Write
+\(U'=U\setminus\{f\}\), \(Z'=Z\setminus\{f\}\) and
+\(N'=U'\cup\{f\}\). For every sign agreeing with \(x\) on \(N'\),
+darkness gives a row with \(q'\cdot s\le0\). For \(z_i=s_iq'_i\),
+its positive and negative masses \(M,D\) satisfy
+\(M\le D\), \(M+D\le2\), and
+\(\sum |x_i|z_i\ge1-5\tau\), since sign mismatches occur only at
+fixed near-zero coordinates. Both masses differ from one by at most
+\(5\tau\). The sum of the positive mass weighted by \(1-|x_i|\)
+and the negative mass weighted by \(|x_i|\) is at most \(5\tau\).
+Each mass removed outside \(U'\), respectively \(Z'\), is at most
+\(5\tau/d\). Normalizing the remainders costs at most
+\(20\tau/d+10\tau<\rho\) in total. Thus \(U',Z'\) are nonempty and
+each such sign admits support pairs on \(U',Z'\), by
+Lemma~\ref{lem:roundmass}. Apply also the exclusion test of
+Lemma~\ref{lem:contactsizes} with \(I=U',N=N'\).
+
+For each \(G\) the supplement specifies at most six further lines.
+Some have integer directions \(b\); the others have
+\(b_i=s_i(1+\theta w_i)\), \(w_i\in\{0,1,2,3\}\).
+The sixteen signs are included with \(w=0\).
+We describe precisely the finite check. Use an endpoint case
+\(t\le\rho\), the eight closed intervals
+\([k/2,(k+1)/2]\), \(0\le k<8\), for \(t>\rho\) up to four,
+and the last interval \(t\ge4\).
+In the first nine cases apply the exclusion test with \(I=N=U\).
+For \(t\ge4\) the preceding test with \(U',N'\) suffices.
+Boundary values belong to at least one tested interval.
+
+For an integer line test its perpendicular polar section
+\(S=(Q\cap2C)\cap b^\perp\) at \(v\); on the last interval test
+also the midpoint obtained by setting coordinate \(f\) to \(s_f^*/2\).
+Usually the sum of the two largest absolute coordinates of
+\(v-\lambda b\) is at most \(15/16\) for some \(\lambda\), and likewise
+at the midpoint if needed. This bounds the support of \(S\).
+One contact graph additionally uses its missing arrows.
+At either tested point \(v'\) the support of \(S\) must be at most
+\(1-1/128\), or equal to one with the following certificate.
+Every nontop vertex has gap at least \(1/128\), and for a missing
+arrow with signs \(s_i s_j\) every top vertex satisfies
+\(s_i q_i=1,\ s_j q_j\ge1/128\).
+Put \(\nu=2^{-96}\). A row of \(S\) with incidence greater than
+\(1-\nu\) has weight at most \(128\nu\) off that face. It would give
+\(s_iq_i\ge1-256\nu\ge1-\eta\) and \(s_jq_j\ge1/128-256\nu>a\),
+contradicting the missing arrow for a row of \(P_0\).
+The vertices used here come from the signed two-coordinate vertices
+of \(Q\cap2C\) and their crossing edges. The endpoints of an edge
+have scalar product one: at a vertex the eight signed transfers
+to one new coordinate are the extreme rays of its tangent cone.
+Thus the support of \(P_0\cap b^\perp\) is at most \(1-\nu\) at
+each tested point and along their segment. The error at \(x\) is at
+most \(2(2\theta+\tau)\) in the short intervals and \(2\tau\)
+along the segment in the last one. Both are less than
+\(\nu-\varepsilon/2\). A missed line would have a perpendicular
+active row, by convexity of \(F_x\), giving a contradiction.
+
+For a ranked line orient \(s\) to match \(x\) on \(U\). On the
+last interval also match the sign at \(f\). On a short interval
+replace \(w_f\) by \(w_f+t\) if \(f\in U\), or by
+\(w_f-s_f s_f^* t\) if \(f\in Z\); leave the other ranks fixed.
+On the last interval use four in place of \(t\).
+At the endpoint case use the original ranks. The check requires that
+the worst endpoint ranks separate every admissible support pair
+on \(U,Z\). The worst endpoint is the smaller value of \(t\) except
+when \(f\in Z\) and the sign there is mismatched. Indeed \(m_f\ge0\)
+on \(U\) and \(-n_f\le0\) on \(Z\).
+
+To verify that this test illuminates, suppose an active row had
+\(q'\cdot b\le0\). Its signed masses now satisfy
+\[
+ M-D\le6\theta,\quad M+D\le2,\quad
+ \sum_i |x_i|z_i\ge1-9\theta .
+\]
+In the last bound any mismatched free coordinate has magnitude
+at most \(2\theta\); fixed mismatches cost at most \(4\tau\).
+Both masses differ from one by at most \(15\theta\). The weighted
+deficit is at most \(12\theta\). Positive mass off \(U\) and negative
+mass off \(Z\) each cost at most \(24\theta\) since the corresponding
+coordinate distances are at least \(1/2\). Restriction and normalization
+therefore give \(\|z-(m-n)\|_1\le126\theta<\rho\).
+
+For the effective ranks \(w'\) at the actual clamped parameter we have
+\begin{equation}\label{eq:slidinggain}
+ q'\cdot b\ge-\varepsilon-4\tau-2\theta\rho+\theta w'\cdot z .
+\end{equation}
+Indeed \(M-D\) equals \(2q'\cdot v-\|q'\|_1\) plus
+\(2\sum_Z(z_i)_++2\sum_U(z_i)_-\). Replacing \(v\) by \(x\)
+costs at most \(4\tau\) on the fixed coordinates.
+The remaining correction gives exactly the displayed change of rank.
+At \(t\ge4\), a gain can be truncated, and a loss is absorbed by the
+corresponding surplus term since \(2d\le1\). At \(t\le\rho\) ignoring
+the correction costs at most \(2\theta\rho\).
+Finally \(2q'\cdot x-\|q'\|_1\ge-\varepsilon\).
+At the worst endpoint the half-integer ranks have range at most seven.
+Lemma~\ref{lem:roundmass} and monotonicity give
+\(w'\cdot(m-n)\ge\eta/8\), including intermediate parameters.
+Since \(\max |w'_i|\le7\), the right side of
+\eqref{eq:slidinggain} is strictly positive.
+
+For completeness, the finite loop runs over the 3,519 representatives
+of Theorem~\ref{th:closed}. For each it enumerates the nonempty proper
+sets \(U\), their signs modulo reversal, \(f\), its possible signs,
+and the ten interval cases. Of the 6,334,200 signed cases, 22,850 pass
+the integer-line test and 333,890 pass the rank test after the exclusion
+tests. These counts use the lines in the supplied certificate. The
+argument used only polar incidence and the coordinate minors.
+\end{proof}
+
+\subsection{Several large coordinate pairs}
+
+A polar row close to a signed difference of coordinate vectors
+controls a whole slab in the primal. Several such rows also control
+sums over connected sets of indices. This gives a separate estimate
+where a close pair occurs, and shortens the selection of scales in
+the preceding argument. Let \(P_0=P\cap2C\), and join \(i,j\) by an
+edge if some row of \(P_0\) has both absolute coordinates at least
+\(1-1/512\). Write \(G_0\) for this ordinary graph.
+
+\begin{proposition}\label{prop:graphic}
+If \(L\le2+1/64\) and \(G_0\) is nonempty, the following bounds hold
+in every optimal frame. Isolated vertices are omitted in the table.
+\begin{center}
+\begin{tabular}{lrr@{\qquad}lrr}
+\toprule
+Graph & Lines & \(\kappa\) & Graph & Lines & \(\kappa\)\\
+\midrule
+One edge &15&\(63/64\)& Star on four vertices &7&\(31/32\)\\
+Two disjoint edges &14&\(31/32\)& Four-cycle &6&\(15/16\)\\
+Two adjacent edges &12&\(31/32\)& Triangle with a pendant edge &6&\(31/32\)\\
+Triangle &11&\(31/32\)& Complete graph minus one edge &6&\(15/16\)\\
+Path on four vertices &7&\(15/16\)& Complete graph &6&\(15/16\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each line supplies two directions.
+\end{proposition}
+\begin{proof}
+Put \(s=1+1/128\). Change coordinate signs so that each marked row,
+suitably oriented, is within \(1/128\) in \(\ell_1\) of \(e_i-e_j\).
+Indeed the deficit in each of the two entries is at most \(1/512\).
+The other two entries have total magnitude at most the sum of the
+deficits. Two opposite edge signs on one pair would violate a
+two-row minor. Choose signs along a spanning forest. An inconsistent
+remaining edge would give a signed cycle of length \(k\le4\). The
+coordinate minor of its ideal edge vectors has absolute value two,
+by its two nonzero permutation terms. Expanding each ideal vector as
+a true row plus an error of \(\ell_1\)-norm at most \(1/128\) bounds
+the same minor by \(s^k<2\). In this expansion each error is a linear
+combination of coordinate rows and all true minors have magnitude
+at most one.
+
+Let \(X\) be the subset of \(Q\) cut out by
+\(|x_i-x_j|\le1\) on the edges. Let \(J\) be the convex hull of
+\(Q/2\) and the vectors \(\pm{\bf1}_S\) for nonempty sets \(S\)
+inducing a connected graph, including singletons. Write \(h\) for
+the largest component size. Then
+\begin{equation}\label{eq:graphcompare}
+ K\subset sX,\qquad J\subset cK,\qquad c=\max(L/2,s^{h-1}).
+\end{equation}
+The first inclusion uses the edge errors and \(K\subset Q\).
+For the second, take a spanning tree of \(S\), the coordinate
+vectors outside \(S\), and a row \(q\in P\). Their determinant has
+magnitude \(|\sum_{i\in S}q_i|\): the tree rows have sum zero,
+and deletion of any one tree column gives determinant \(\pm1\)
+by successive leaf elimination. Expanding the \(|S|-1\) edge
+errors gives the bound \(s^{|S|-1}\). The cube term follows from
+the definition of \(L\).
+
+The finite assertion in the table is
+\[
+ X\subset\bigcup_b(\kappa J+\R b).
+\]
+Here are the checks on the continuum. Take the four facets
+\(r_h=1\) of \(Q\), allowing opposite representatives, and set
+\(D(r)=\max(1,\max_{ij\in G_0}|r_i-r_j|)\).
+The radial boundary point of \(X\) is \(r/D(r)\).
+In the three free coordinates bisect boxes cyclically. For each
+accepted box the checker finds a line \(b\) and one of the linear
+forms \(r_h,\ \pm(r_i-r_j)\), denoted by \(d\), such that
+\[
+ q\cdot r\le\kappa d(r)
+ \quad\hbox{for all vertices of the box and of }J^\circ\cap b^\perp .
+\]
+It obtains the section vertices by eliminating one coordinate and
+solving all nonsingular triples of bounding planes. Linearity extends
+the test throughout the box. The support of this section is the
+quotient norm \(\inf_t\|r-tb\|_J\), by polarity, so the test gives
+the stated inclusion. The boxes cover all four facets, and each
+cylinder contains the radial segment to the origin.
+Finally \(sc\kappa<1\) in every row: for one edge \(h=2\) and
+\(s^2(63/64)<1\), and otherwise \(s^4(31/32)<1\) suffices.
+Thus each boundary point takes a step along one of these lines into
+\(\inte K\), by \eqref{eq:graphcompare}.
+\end{proof}
+
+The same comparison allows an individual error on each marked row.
+Suppose one has chosen an oriented polar row for each edge of a
+signed graph, with \(\ell_1\) error at most \(s_e-1\) from its signed
+two-coordinate vector. In a balanced sign pattern change signs as
+above; balance is automatic if every cycle has
+\(\prod_{e\text{ in cycle}}s_e<2\). Put \(s=\max_e s_e\).
+For each connected vertex set \(S\) let \(c_S\) be the minimum of
+\(\prod_{e\in T}s_e\) over its spanning trees, with the empty
+product equal to one. The same determinant expansion proves
+\[
+ s\kappa\max\{L/2,\max_S c_S\}<1
+ \quad\Longrightarrow\quad I(K)\le 2\,|D_G| ,
+\]
+where \(|D_G|\) and \(\kappa\) are the line count and factor in
+Proposition~\ref{prop:graphic}. The rows may be taken in \(P\)
+itself. For example, one exact signed edge row gives thirty directions
+up to \(L<128/63\). Six exact edges in a balanced pattern give
+twelve up to \(L<32/15\).
+
+\begin{corollary}\label{cor:stronglow}
+In any optimal frame \(L\le2+2^{-179}\) implies \(I(K)\le28\), and
+\(L\le2+2^{-149}\) implies \(I(K)\le30\).
+\end{corollary}
+\begin{proof}
+For thirty directions apply Proposition~\ref{prop:graphic} if there
+is one marked pair. Otherwise the interval \((R/36,R)\) with
+\(R=1/512\) already avoids all signed pair minima. Repeat the proof
+of Theorem~\ref{th:effective} with \(\rho=2^{-43}\), keeping
+\(a=R/32,\ \eta=a^2/64\) and the definitions of \(\theta,\tau\).
+For twenty-eight directions two marked pairs suffice by the table,
+using just these two edges if more are present. With at most one
+marked pair, take \(R=1/512\) or \(R=1/(512\cdot36)\):
+one of the two open intervals is empty of minima. Use
+\(\rho=2^{-53}\). In either case \(\eta>256\rho\); in the transverse
+section test set \(\nu=\rho/2\). All inequalities in the support
+rounding and interval tests persist, as checked for these scales
+in the supplement. The endpoint in each case is \(\theta\rho^2/8192\).
+\end{proof}
+
+The thirty-direction increment can be enlarged by treating the entire
+first interval of the free coordinate together.
+
+\begin{theorem}\label{th:diffuse}
+In any optimal frame, \(L\le2+2^{-100}\) implies \(I(K)\le30\).
+\end{theorem}
+\begin{proof}
+A marked edge is covered by Proposition~\ref{prop:graphic}. Otherwise
+fix \(R=1/512\), \(a=R/32\), \(\eta=a^2/64\), and choose
+\[
+ \rho=2^{-40},\qquad \theta=\rho/128,\qquad
+ \tau=\theta\rho/256,\qquad \varepsilon\le\tau/32.
+\]
+Here \(\eta=64\rho\). In Lemma~\ref{lem:roundmass} the first case
+is impossible, since it would produce two actual coordinates with
+absolute values greater than \(1-R\). Thus singleton--singleton
+supports can be omitted from both support tests; the other two
+cases still give \(\eta/8\). Use a second table of at most seven
+extra lines. At \(0\le t\le1/2\) use the half-interval rank test
+without applying the interior test on \(U',Z'\). In the remaining
+intervals \(d\ge\theta/4\), so the normalization error for the
+unweighted interior blockers is at most
+\(80\tau/\theta+10\tau<\rho\). There is no endpoint approximation
+of the effective ranks. Consequently \eqref{eq:slidinggain} holds
+with error \(\varepsilon+4\tau\), smaller than
+\(\theta(\eta/8-7\rho)\).
+
+For ten graphs the transverse check also uses exposed faces. Put
+\(\nu=\rho/8\) and use the same nontop vertex gap \(1/128\).
+If the top face has two identically signed unit entries, a row
+with incidence greater than \(1-\nu\) has both magnitudes at least
+\(1-256\nu>1-R\). Alternatively the top face may have a signed unit
+entry at \(i\) and a sum of two or three signed entries, each
+corresponding to a missing arrow from \(i\), bounded below by \(1/32\).
+Such a row has its signed \(i\)th entry at least \(1-\eta\) and
+the sum exceeds \(1/32-768\nu>3a\), which contradicts the defining
+threshold for the missing arrows. A single missing arrow uses
+the earlier bound \(1/128-256\nu>a\). In all transverse cases
+\(2(2\theta+\tau)+\varepsilon/2<\nu\).
+
+The supplement checks 5,700,780 signed tube intervals. After the
+exclusion tests, 35,174 use a transverse line and 288,356 use a
+ranked line. Finally \(\tau/32=2^{-100}\).
+\end{proof}
+
+A different practical condition applies when the polar rows of large
+norm have no nearly unit coordinate. The directions in this case are
+independent of the body.
+
+\begin{proposition}\label{prop:squarecap}
+In any optimal frame assume that every \(q\in P\) with
+\(\|q\|_1>7/4\) has \(\|q\|_\infty\le3/4\). If
+\(L\le2+1/24\), then \(I(K)\le24\).
+\end{proposition}
+\begin{proof}
+For \(L<2\) use the signs. Otherwise write \(L=2+\varepsilon\).
+At a point missed by the signs, take a sign agreeing with \(x\)
+and a blocking row \(q\). Its positive and negative signed masses
+satisfy \(1\le M\le D\), so it has norm at least two.
+Since each entry has magnitude at most \(3/4\), each mass needs
+at least two coordinates. Each uses exactly two, with all four
+magnitudes at least \(1/4\). Write \(U\) for the positive pair and
+take \(v\) to agree with the sign on \(U\) and vanish elsewhere.
+The weighted sum of the four errors \(|x_i-v_i|\) equals
+\(M-1\le\varepsilon/2\). Thus \(\|x-v\|_1\le h=2\varepsilon\).
+
+For \(i=1,\ldots,4\) take the sign vector \(s^{(i)}\) equal to
+\(-1\) before \(i\) and \(1\) thereafter. Supplement the signs by
+the four lines through
+\(s^{(i)}+(9/10)s^{(i)}_i e_i\). The two vectors indexed by the
+elements of \(U\) have opposite relative signs on that pair. Choose
+one, indexed by \(i\), and orient it to agree with \(v\) on \(U\);
+write \(s\) for its oriented sign vector and \(b\) for the line label.
+For any active row \(w\), putting \(m=\|w\|_\infty\) gives
+\[
+ w\cdot v\ge1-mh,\qquad w\cdot s\ge2w\cdot v-\|w\|_1,
+ \qquad s_i w_i\ge w\cdot v-m .
+\]
+If \(\|w\|_1\le7/4\), then \(w\cdot b\ge1/4-(29/10)h\ge1/120\).
+Otherwise \(m\le3/4\) and
+\(w\cdot b\ge9/40-\varepsilon-(29/10)(3/4)h\ge1/480\).
+The same label therefore illuminates the point for every active row.
+\end{proof}
+
+More generally, let \(0<c\le1/2\), \(0<\xi<2\), and assume
+\(\|q\|_\infty\le1-c\) whenever \(\|q\|_1>2-\xi\).
+For \(L=2+\varepsilon\) put \(h=\varepsilon/(2c)\). The same four
+lines, with boost \(t>0\) in place of \(9/10\), give twenty-four
+directions whenever
+\[
+ (2+t)h<\xi,\qquad \varepsilon+(2+t)(1-c)h<tc .
+\]
+Indeed each of the four sign-blocking masses is at least \(c\),
+and the two final incidence bounds are precisely the slacks in
+these inequalities.
+
+One coordinate may also be exempted from the large-norm hypothesis.
+The six extra lines then have integral directions of two simple types.
+
+\begin{proposition}\label{prop:oneaxiscap}
+Fix an axis \(k\) of an optimal frame. Suppose every \(q\in P\) with
+\(\|q\|_1>7/4\) satisfies \(|q_i|\le3/4\) for \(i\ne k\).
+If \(L\le2+1/320\), then \(I(K)\le28\).
+\end{proposition}
+\begin{proof}
+Use the signs, the four lines obtained from all signs in \(e_k^\perp\)
+by setting coordinate \(k\) to zero, and the two lines through
+\(10e_k\pm\sum_{j\ne k}e_j\).
+Write \(L=2+\varepsilon\ge2\), the smaller case being immediate.
+At a sign-dark point use a matching blocking row as in
+Proposition~\ref{prop:squarecap}. Both masses are at least one.
+The mass containing coordinate \(k\) uses at most two indices,
+since the opposite mass needs at least two nonexceptional indices.
+Consequently \(|q_k|\ge1/4\). The opposite mass has two entries
+of magnitude at least \(1/8\): its largest is at most \(3/4\)
+and it has at most three entries. The same weighted deficit, at
+most \(\varepsilon/2\), gives the following alternatives.
+
+If \(|x_k|\le2\varepsilon\), take the line with zero at \(k\)
+matching the other signs. At a nonpositive active row its two
+signed masses on the remaining indices would each be at least
+\(1-2\varepsilon\), by incidence. This puts the row above norm
+\(7/4\). Each mass needs two of those three indices, a contradiction.
+
+In the other case change the overall sign so that
+\(x_k\ge1-2\varepsilon\). At two indices \(i,j\ne k\),
+\(|x_i|,|x_j|\le h=4\varepsilon\). Let \(l\) be the fourth index,
+choose \(s\) matching \(x_l\), and use the label
+\(b=e_k+(s/10)\sum_{m\ne k}e_m\).
+At any active row \(w\) above norm \(7/4\),
+\[
+ w_k\ge1/4-3h/2,\qquad w\cdot b\ge1/4-3h/2-9/40\ge1/160 .
+\]
+For a row of norm at most \(7/4\), incidence gives
+\(w_k\ge-7h/[4(1-2\varepsilon)]\). If \(w_k\ge1/6\), then
+\(w\cdot b\ge1/6-(7/4-1/6)/10=1/120\).
+Otherwise \(s w_l\ge1-(w_k)_+-7h/4>0\), again by incidence.
+Using \(s\sum_{m\ne k}w_m\ge2sw_l+|w_k|-7/4\) gives
+\[
+ w\cdot b\ge(9/10)w_k+(1/10)(1/4-7h/2)>0 .
+\]
+For the last strict inequality substitute
+\(h\le1/80\) and \(1-2\varepsilon\ge159/160\).
+All six lines work for the same body.
+\end{proof}
+
+\subsection{Quantitative incidence margins}
+
+The two weighted tails share a single deficit. Counting that deficit
+once permits a larger perturbation of each ranked direction.
+
+\begin{lemma}\label{lem:sharedloss}
+In the ranked-line test suppose
+\(4\tau+\varepsilon/2\le\theta/10\). If an active scaled row
+has nonpositive product with the ranked line, restriction to
+\(U,Z\) and normalization of the two masses changes the row in
+\(\ell_1\) by at most \(168\theta/5\). For an unweighted sign in
+the interior test at free distance \(d>0\), the corresponding error
+on \(U',Z'\) is at most \((41/5)\tau(1+1/d)\), provided
+\(\varepsilon\le\tau/32\).
+\end{lemma}
+\begin{proof}
+Write \(T=\sum_i |x_i|z_i\). For a ranked line the free sign,
+if mismatched, costs at most \(4\theta\), since its entry has
+magnitude at most one. The fixed signs cost at most \(4\tau\).
+Thus \(T\ge1-41\theta/10\). Nonpositive product gives
+\(M\le(1+3\theta)D\), and \(M+D\le2\). Hence
+\[
+ 1-41\theta/10\le M\le1+3\theta/2,\qquad
+ 1-71\theta/10\le D\le1+41\theta/10 .
+\]
+The sum of the positive mass off \(U\) and the negative mass off
+\(Z\) is at most \(2(M-T)\), since each discarded coordinate
+costs at least one half in the deficit. If mass \(v\) is discarded
+from a positive measure of mass \(m\), restriction and normalization
+cost at most \(2v+|m-1|\), whenever the retained mass is positive.
+The displayed estimates give \(4(M-T)+|M-1|+|D-1|\le168\theta/5\).
+Both retained masses are positive at the scales below.
+
+For the interior test the free sign is matched and
+\(T\ge1-41\tau/10\). Now \(M\le D\), \(M\le1\), and both
+masses differ from one by at most \(41\tau/10\). Every discarded
+coordinate costs at least \(d\) in the same deficit.
+The error is at most \(2(M-T)/d+|M-1|+|D-1|\), as claimed.
+\end{proof}
+
+\begin{theorem}\label{th:decimal}
+In any optimal frame, \(L\le2+10^{-47}\) implies \(I(K)\le28\),
+and \(L\le2+10^{-26}\) implies \(I(K)\le30\).
+\end{theorem}
+\begin{proof}
+Use the marked pairs and corresponding covers in
+Proposition~\ref{prop:graphic}. In the remaining cases take the same
+values of \(R\) as in Corollary~\ref{cor:stronglow} and
+Theorem~\ref{th:diffuse}. Put \(a=R/32\) and
+\[
+ \eta=7a^2/16,\qquad \theta=\rho/36,\qquad\nu=\rho/4.
+\]
+For six supplementary lines use \(\rho=10^{-14}\),
+\(\tau=\theta\rho^2/20\) and \(\varepsilon\le10^{-47}\).
+For seven use \(\rho=1/(4\cdot10^{10})\),
+\(\tau=\theta\rho/36\) and \(\varepsilon\le10^{-26}\).
+
+Here are the inequalities needed to reuse the contact and direction
+tables. The only changed test on contrary ordinary arrows is
+\((1-\eta)^2+(15a/16)^2>1\). For an ordinary and a reciprocal
+arrow the test is \((1-R/36)(1-\eta+15a/16)>1\).
+The singleton tail corrections in Lemma~\ref{lem:roundmass} leave
+at least \(\eta/8\) in every retained case. These comparisons are
+direct rational substitutions. Replacing \(126\theta\) by
+Lemma~\ref{lem:sharedloss} gives an error below \(\rho\).
+For the unweighted interior test use \(d>\theta\rho/2\) with six
+lines and \(d\ge\theta/4\) with seven. Its error is again below
+\(\rho\). Finally \(256\nu\le\eta\) and
+\(2(2\theta+\tau)+\varepsilon/2<\nu\) in the transverse tests.
+The gain \(\theta(\eta/8-7\rho)\) exceeds
+\(4\tau+\varepsilon+2\theta\rho\) with six lines, and
+\(4\tau+\varepsilon\) with seven. The supplement checks these
+inequalities, the contact gaps and \(\varepsilon\le\tau/32\) at
+each of the three parameter choices. The signed interval tests use
+exactly the same ranks and lines as before.
 \end{proof}
 
 \section{When a single exterior edge can be deleted}\label{sec:single}
@@ -1039,11 +1443,11 @@ For every chamber that remains, let
 \]
 All extrema are over the vertices of the cell. By summation in
 successive gaps and \eqref{eq:chamber},
-\begin{align*}
+\begin{align}
  p\cdot x
- &=p_h(A-B)+(p_h+p_i)(B-C_0)+(T-p_d)(C_0-z)+Tz\\
- &\ge aA+(t-a)B+(T-M-t)C_0+Mz .
-\end{align*}
+ &=p_h(A-B)+(p_h+p_i)(B-C_0)+(T-p_d)(C_0-z)+Tz\notag\\
+ &\ge aA+(t-a)B+(T-M-t)C_0+Mz .\label{eq:primalbound}
+\end{align}
 Impose that the last expression is at most one, together with
 \eqref{eq:chamber}, \eqref{eq:mixed} and the applicable
 retained-positive inequality of Section~\ref{sec:merger}. Denote
@@ -1246,6 +1650,218 @@ The certificate may subdivide \(X\) by complementary closed coordinate
 half-spaces before applying either test. A successful test on all
 children covers the parent.
 
+The same barycentric weights can also constrain several partner
+sections at once. Let \(U\) generate one blocking cap in
+Lemma~\ref{lem:caps}. For a signed minor and a partner cap \(V_j\),
+put \(m_j(u)=\min_{v\in V_j}D_j(u,v)\). For a three-row minor take
+the minimum over the vertices of the parameter cell as well.
+Suppose positive integers \(c_j\) satisfy
+\[
+ \sum_j c_j\bigl(m_j(u)-1\bigr)>0\qquad(u\in U).
+\]
+An actual blocker has a single representation
+\(q=\sum_{u\in U}\alpha_u u\). For each partner the actual minor
+is at most one, and at least \(\sum_u\alpha_u m_j(u)\).
+Taking the indicated positive combination contradicts the displayed
+test. This permits different partners and different coordinate
+minors to exclude the same blocking row.
+
+\begin{proposition}\label{prop:balancedrational}
+In a centre-preprocessed frame, a polar row with all absolute
+coordinates at least \(r=7/10\) gives \(I(K)\le28\).
+If also \(\sum_i |p_i|-2\max_i |p_i|\ge2r\), it gives
+\(I(K)\le26\). In particular \(L\ge25/7\) gives \(I(K)\le26\).
+This last implication holds strictly above the threshold in an
+arbitrary optimal frame.
+\end{proposition}
+\begin{proof}
+Delete the same three or four exterior pairs as in
+Theorem~\ref{th:gold}, and use the diagonal line. For every deleted
+axis the ordered chamber satisfies \(r(A+B+C_0+z)\le1\).
+The sum of the three excesses \(p_i-r\) at the retained coordinates dominates the excess at the omitted coordinate, as in Theorem~\ref{th:gold}. Its three strict tests are
+\(C_0>0,\ C_0+z>0,\ A+C_0+z>1\).
+It suffices to use the twelve mixed lines and the diagonal on this
+chamber. The conditions and these thirteen lines are invariant
+under renaming coordinates before fixing the order.
+
+Use \(Y=\{q\in Q:r(q_i-q_j)\le1\ (i\ne j)\}\), which contains
+the true polar by the two-row minors with \(p\). Intersect \(Y\)
+with the orthogonal complement of the diagonal. There are four
+vertices of this section which can have scalar product at least
+one at a strictly admissible primal point in the order \((A,B,C_0,z)\).
+In units of \(1/7\) they are
+\[
+ (3,1,3,-7),\quad(3,3,1,-7),\quad
+ (5,-5,5,-5),\quad(5,5,-5,-5).
+\]
+For each of these vertices \(v\), cut the chamber by \(v\cdot x\ge1\).
+In each cut chamber two required sections violate a signed two-row
+minor, using Lemma~\ref{lem:caps}. The supplement reconstructs
+these four cuts and tests the six coordinate minors and both signs
+on the pairs of generator sets. It uses only the range bound
+defining \(Y\) and true two-row minors between blockers.
+Lemma~\ref{lem:tree} completes the construction.
+
+For the uniform assertion take a nonnegative maximizing normal.
+The identity
+\[
+ \frac{\mathbf 1}{5-L}
+   =\frac{p}{5-L}+\sum_{i=1}^4\frac{1-p_i}{5-L}e_i
+\]
+is a convex combination in the polar. Its four coordinates are at
+least \(7/10\) when \(L\ge25/7\), and it meets the extra sum condition.
+The small changes of frame from Section~\ref{sec:frame} handle the
+strict arbitrary-frame assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:radial}
+Let \(X\) be one of the closed ordered primal chambers above, with
+dominant axis \(h\). A necessary condition for simultaneous failure
+of the retained and replacement lines is a point \(y\) on one of
+at most two specified faces of \(X\), satisfying its strict tests,
+with \(q_b\cdot y\ge1\) for every actual blocking row \(q_b\).
+The faces are \(A=B\) and the parameter bounding plane in
+\eqref{eq:primalbound} when its coefficient of \(A\) is below one.
+\end{lemma}
+\begin{proof}
+The coordinate vector \(e_h\) belongs to \(K\cap X\). Extend the
+ray from \(e_h\) through a missed point \(x\) to its last point
+\(y\) of \(X\). Since \(q_b\cdot e_h\le1=q_b\cdot x\), the
+same rows satisfy all the stated inequalities at \(y\). A strict test holding at \(x\) still holds at \(y\), because each strict chamber functional vanishes at \(e_h\). At least one bounding plane through \(y\) omits
+\(e_h\); otherwise the ray could continue. Among the defining
+inequalities of the chamber, only \(A\ge B\) and the indicated
+polar inequality can be strict at \(e_h\). The missed point differs
+from \(e_h\) by \(C_0>0\). Finally, Lemma~\ref{lem:caps} also
+contains any row for which \(q\cdot y>1\): some primal vertex
+already gives a strict inequality and hence an included cap.
+\end{proof}
+
+\begin{lemma}\label{lem:ridge}
+Suppose the parameter row is a positive multiple of a nonnegative
+maximizer \(p\) of the polar \(\ell_1\)-norm, \(L>2\). Assume that \(p\cdot({\bf1}-2e_d)>1\) for each deleted axis and \(p_h+p_i>1\) at any square whose two complementary positive edges are deleted. Retain all mixed
+edge lines,
+and assume either \(L>3\) or that the family includes a line
+through a nonnegative vector with at least two positive entries.
+In each order it suffices to test the faces of
+Lemma~\ref{lem:radial} with the additional equality \(A=1\).
+All strict chamber tests can still be enforced.
+\end{lemma}
+\begin{proof}
+Let \(p\) be the true maximizing row and put
+\(u={\bf1}/L\in K\); then \(p\cdot u=1\).
+If \(A\le1/L\) at a missed point, equality at an active polar row
+requires absolute norm \(L\) and matching signs at coordinates
+of magnitude \(1/L\). A negative fourth coordinate in the order
+\((h,i,j,d)\) has magnitude strictly below \(C_0\). Every active row
+is consequently nonnegative with at least three positive entries,
+so the stated nonnegative line illuminates when present. If
+\(L>3\), every active row has four positive entries and sum \(L\).
+Any mixed label with two positive entries and one negative entry
+then has product at least \(L-3>0\). Hence \(A>1/L\).
+
+From \(u\) continue through the missed point until coordinate \(h\)
+equals one, calling the endpoint \(y\). Along this ray each original
+blocker has incidence at least one beyond the point and
+\(p\cdot y\le1\). Ordering of the four signed coordinates persists
+since they agree at \(u\). The condition \(C_0+z\ge0\) cannot first
+reach equality before \(A=1\): the retained
+\(b=e_h+e_i-e_d\) then gives
+\(\|y'-B b\|_1=A<1\) at the first crossing \(y'\).
+
+If \(C_0+z=0\) at \(y\), the residual for this same line has
+nonnegative magnitudes \(1-B,C_0,B-C_0\), of sum one.
+Two nonzero magnitudes put it in \(C^*\subset\inte K\), contradicting
+the perpendicular blocker's incidence. The remaining possibilities
+are the axis centre, the positive square centre \(e_h+e_i\), and
+the corner \(z=-1\). The axis has an illuminating retained line,
+and the corner is excluded by the exterior-edge condition.
+At the square, if both positive edges with complementary omitted
+indices are deleted, the centre check gives \(p_h+p_i>1\).
+Otherwise one positive line \(b'=e_h+e_i+e_k\) is retained.
+Its blocker satisfies \(q\cdot y=-q_k\le1\), hence equality.
+The original point has \(C_0>0\) and lies strictly between \(u\)
+and this square. Since \(q\cdot u\le1\), equality forces
+\(q\cdot u=1\); such a row is nonnegative, incompatible with
+\(q_k=-1\). This excludes the square also.
+
+We now have \(C_0+z>0\), which gives \(C_0>0\) and
+\(A+C_0+z>1\) at \(A=1\). Each retained-positive lower test has
+left side \(1/L<1\) at \(u\), so strictness at the original point
+persists. The parameter bound holds since \(p\cdot y\le1\).
+Apply the projection from \(e_h\) of Lemma~\ref{lem:radial} within
+the affine plane \(A=1\). In that lemma the starting incidences
+need only be at least one. All blockers therefore survive on one of
+the two stated faces, each of dimension at most two.
+\end{proof}
+
+\begin{corollary}\label{cor:balancedridge}
+In a centre-preprocessed frame, suppose a maximizing polar row
+has smallest absolute coordinate at least \(r\). Each pair
+\[
+ (r,B_0)\in\{(25/36,4),(17/25,57/20),(2/3,11/4),(33/50,27/10)\}
+\]
+gives \(I(K)\le28\) if \(L\le B_0\). If additionally
+\(L-2\max_i|p_i|\ge2r\), it gives \(I(K)\le26\).
+Uniformly, \(L\ge89/25\) gives \(I(K)\le26\) in this position,
+with strict inequality sufficient in an arbitrary optimal frame.
+\end{corollary}
+\begin{proof}
+Use the diagonal merger in Proposition~\ref{prop:balancedrational}.
+For the permitted deleted axes,
+\(r(A+B+C_0+z)\le p\cdot x\) by the excess-coordinate argument
+there. This inequality holds throughout the ordered chamber.
+The projection of Lemma~\ref{lem:ridge} first takes the point to
+\(A=1\) with \(p\cdot y\le1\). In this face continue from \(e_h\)
+using \(r(1+B+C_0+z)\le1\) as the bounding plane.
+The face \(A=B=1\) is empty since \(2r>1\) and \(C_0+z>0\).
+Thus just the triangle cut out by \(B+C_0+z=1/r-1\) and the order
+conditions remains. Keep the cap \(\|q\|_1\le B_0\) in the symmetric
+polar section. On this triangle the supplement cuts by the feasible
+vertices of a missed section and applies the two-row minor test.
+For \(25/36\) the diagonal gives four branches. For each of the
+three smaller norm caps the supplement checks the successive cuts
+by individual section vertices and the signed two-row minors on the
+resulting sets. The symmetric row \(r{\bf1}\) enters only the
+bounds defining the chamber and its outer polar in these tests.
+
+For the last assertion take \(r=25/36\).
+The convex combination in Proposition~\ref{prop:balancedrational}
+puts \(r{\bf1}\) in \(P\). Moreover \(r\sum y_i\le1\) at every
+ordered projected point with \(y\in Q\), \(p\cdot y\le1\), by that
+same combination and \(r\le1/(5-L)\). The positive squares and the
+deleted endpoints are excluded by \(r{\bf1}\); any such point of \(Q\)
+with \(p\cdot y\le1\) would also contradict this combination.
+The preceding triangular test therefore applies to all four deletions.
+\end{proof}
+
+There is a second test for twenty-six directions that uses the
+spread of all four entries. For a nonnegative maximizing row \(p\)
+put
+\[
+ R(p)=\max_{1\le k\le4}
+ \frac{p_k}{1+\sum_j|p_k-p_j|}.
+\]
+For any of the four pairs in Corollary~\ref{cor:balancedridge},
+\(R(p)\ge r\) and \(L\le B_0\) imply \(I(K)\le26\).
+Indeed for every \(s\ge0\) the vector
+\[
+ \frac{s{\bf1}}{1+\sum_j|s-p_j|}
+ =\frac{p+\sum_j(s-p_j)e_j}{1+\sum_j|s-p_j|}
+\]
+belongs to the absolute convex hull of \(p\) and the coordinate
+vectors. Its incidence is at most one at every \(y\in Q\) satisfying
+\(p\cdot y\le1\). Taking \(s=p_k\) as in the maximum gives exactly
+the bounding plane and the exterior and square conditions in the
+four-deletion argument of the corollary.
+
+In fact \(R(p)\) is the largest \(t\) for which \(t{\bf1}\) belongs to
+this absolute convex hull when \(\sum p_i>1\). Write
+\(t{\bf1}=a p+\sum b_i e_i\) with \(|a|+\sum|b_i|\le1\).
+If \(a\le0\), then \(t\le1/4\). If \(a>0\), set \(s=t/a\) to get
+\(t\le s/(1+\sum|s-p_i|)\). This last quotient is monotone between
+successive coordinate values, and decreases to \(1/4\) after the
+largest one. Its maximum is attained at a coordinate, as claimed.
+
 \begin{proposition}\label{prop:boxes}
 Let \(p\) be a nonnegative polar row in a centre-preprocessed frame
 with \(L\le31/10\). In each row of the following table suppose
@@ -1277,6 +1893,35 @@ exclusions, 518 two-row minor exclusions and 76 three-row minor
 exclusions. Lemma~\ref{lem:tree} completes the cover.
 \end{proof}
 
+There are also asymmetric regions well below the uniform threshold.
+Here it is the maximizing row that permits projection to the cube
+facet. In a centre-preprocessed frame, sign and order a maximizing
+row \(p\), and fix a row of the following table. Suppose \(T\le L\le B_0\).
+If each of the first three entries of \(Tp/L\) is within \(1/200\)
+of the corresponding entry of \(c/100\), then \(I(K)\le30\).
+\begin{center}
+\begin{tabular}{ccc@{\qquad}ccc}
+\toprule
+\(T\)&\(B_0\)&\(c\)&\(T\)&\(B_0\)&\(c\)\\
+\midrule
+\(43/20\)&\(11/5\)&\((99,98,11)\)&
+\(5/2\)&\(13/5\)&\((96,83,48)\)\\
+\(11/5\)&\(23/10\)&\((99,98,15)\)&
+\(27/10\)&\(11/4\)&\((95,73,62)\)\\
+\(23/10\)&\(12/5\)&\((99,97,21)\)&
+\(27/10\)&\(57/20\)&\((96,85,54)\)\\
+\(12/5\)&\(5/2\)&\((98,94,27)\)&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify the assertion take the eight box corners and append the
+fourth coordinate that makes the sum \(T\). Apply
+Lemma~\ref{lem:ridge} with the true maximizing row and
+Lemma~\ref{lem:caps} with the scaled row in the convex hull of the
+eight corners. The supplement tests each exterior edge, square
+condition and projected order. The box conditions are nonvacuous
+at \(L=T\): take \(P\) to be the absolute convex hull of the coordinate vectors and the indicated centre with its fourth coordinate appended. The coordinate frame is optimal and its coordinate contacts are singletons.
+
 \subsection{The uniform band from simultaneous blockers}\label{sec:jointband}
 
 The scalar test extends below three when the deleted axis is the smallest.
@@ -1287,6 +1932,54 @@ exactly the strict inequalities needed to exclude the two vertices
 \((1,1,0),(1,1,1)\) in the cut preceding \eqref{eq:c}, and to
 make the incidence at the diagonal intercept strictly less than one.
 The remaining vertices and the derivation of \eqref{eq:c} are unchanged.
+
+There are two refinements for a parameter tetrahedron \(S\) that keep
+dependencies which an entrywise estimate can lose. First, at the
+point \(y\) reached from \({\bf1}/L\), the scaled true row
+\(v\in S\) satisfies \(v\cdot y\le1\). Therefore some vertex
+\(u\) of \(S\) satisfies \(u\cdot y\le1\). Use the four possible
+bounding planes separately in the projection from \(e_h\), keeping
+the outer polar and the minor tests for the full cell. A vertex
+can be discarded in order \((h,i,j,d)\) when another vertex has
+smaller or equal entries in all three positions of
+\((u_h,u_h+u_i,-u_d)\). Abel summation proves the comparison because
+\(A-B,B-C_0,C_0-z\ge0\) and the four-coordinate sums agree.
+Equal triples require only one representative. For each remaining
+vertex one tests the face \(A=B=1\) and, when \(u_h<1\), the face
+\(A=1,\ u\cdot y=1\). If \(u_h\ge1\) the latter plane cannot be
+an exit plane of the ray from \(e_h\). This argument uses the
+vertices only to bound primal points; a three-row determinant
+continues to use the true scaled row in \(S\).
+
+The same cell gives a sharper outer polar on any two columns. If
+all its vertices have \(0<p_i,p_j\le1\), \(p_i+p_j>1\), put
+\[
+ U=\max_{p\in\mathrm{vert}(S)}(1-p_i)/p_j,\qquad
+ V=\max_{p\in\mathrm{vert}(S)}(1-p_j)/p_i .
+\]
+Then each polar row satisfies
+\[
+ |(1-V)q_i-(1-U)q_j|\le 1-UV .
+\]
+For opposite signs set \(u=|q_i|,v=|q_j|\). The minor with the
+true scaled row gives \(p_j u+p_i v\le1\), so some vertex of the
+cell satisfies the same inequality. Its allowed unit square is
+cut at \((1,(1-p_j)/p_i)\) and \(((1-p_i)/p_j,1)\).
+Every one of these polygons lies below the line joining
+\((1,V)\) and \((U,1)\). For equal signs the result follows from
+\(|q_i|,|q_j|\le1\). The resulting planes can be intersected with
+all polar sections before taking their finite sets of generators.
+
+Second, for a band anchored at \(T\) write \(v=Tp/L\) for the
+scaled maximizing row. On a subinterval \(t\le L\le b\), where
+\(t\ge T\), the polar contains \((t/T)v\), and every blocker has
+norm at most \(b\). Thus a leaf on \(S\) can use the sharper pair
+\(((t/T)S,b)\). Different leaves may need different subintervals.
+Each list of intervals used at a leaf covers the full required norm
+range there, with both endpoints included. A leaf may also choose
+a single larger row norm \(t\) when the asserted uniform threshold
+is at least \(t\). Only positive scaling and the original polar
+incidence are used in these substitutions. In particular, \(v_1=Tp_1/L\) and \(p_1\le1\) imply the local cap \(L\le T/v_1\) for an ordered maximizing row.
 
 \begin{proof}[Completion of the upper estimate in Theorem~\ref{th:main}]
 Use the following successive closed parameter bands. The first count
@@ -1300,6 +1993,9 @@ lines.
 \(T\)&\(B_0\)&Earlier criteria&\(k=1\)&\(k=2\)&\(k=3\)&\(k=4\)\\
 \midrule
 \(299/100\) & \(31/10\) & 18 & 81 & 16 & 179 & 8\\
+\(59/20\) & \(299/100\) & 9 & 70 & 78 & 143 & 5\\
+\(29/10\) & \(59/20\) & 5 & 78 & 163 & 153 & 20\\
+\(57/20\) & \(29/10\) & 4 & 109 & 282 & 289 & 23\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1313,14 +2009,87 @@ On each leaf check the exterior and centre conditions and every
 primal order for every deleted axis. Each spatial split at \(m/16384\)
 uses both closed half-spaces. Terminal leaves pass a single-section
 test or a signed minor test from Lemma~\ref{lem:caps}. Tests on a
-lower-dimensional maximizing face use the strict-witness criterion
+projected face are valid by Lemma~\ref{lem:radial}. Tests on its intersection with a cube facet use Lemma~\ref{lem:ridge}. Tests on a lower-dimensional maximizing face use the strict-witness criterion
 of Proposition~\ref{prop:band}. Thus each parameter is covered with at
 most fifteen lines. Lemma~\ref{lem:tree} includes the corners without
 a change in count. Proposition~\ref{prop:band} and the proof above
 \(159/50\) extend the last band to all larger \(L\).
+% final band start
+For the final band anchor the enclosing parameter tetrahedron at \(14/5\)
+and use \(57/20\) as the outer norm cap. The asserted lower
+endpoint is \(\bandend\). The last tree has 849 parameter leaves,
+of which 817 use the anchor norm on the whole interval. The other
+leaves use a subdivision of the norm interval. The checker requires every selected row
+norm to be at most the true \(L\) throughout its stated interval
+and verifies each subinterval endpoint. This proves coverage down
+to \(\bandend\). Of the signed-minor exclusions, 11,391 combine constraints on a common blocking row.
+% final band end
 The arbitrarily small shears of Section~\ref{sec:frame} give the
 assertion for strict inequality in any optimal frame.
 \end{proof}
+
+At the lower norm \(T=27/10\) one obtains a regional estimate. Let
+\(S_T=\{1\ge v_1\ge v_2\ge v_3\ge v_4\ge0:\sum v_i=T\}\).
+The supplement specifies a union \(D\) of closed pieces of \(S_T\)
+such that
+\[
+ \frac{\operatorname{vol}_3(D)}{\operatorname{vol}_3(S_T)}=\frac{1765}{8356} .
+\]
+For \(T\le L\le14/5\), thirty directions suffice whenever the scaled
+ordered maximizing row \(Tp/L\) belongs to \(D\). To obtain the
+pieces, intersect the bisection tetrahedra with \(v_4\ge0\); the
+vertices are surviving corners and edge intersections with \(v_4=0\).
+Test all primal orders on the resulting convex hulls as above.
+For the volume calculation each midpoint bisection halves volume.
+When the coordinate plane meets a tetrahedron edge, split there and
+weight its children by the two relative edge lengths. The fraction
+concerns the ordered normal slice with its usual three-dimensional
+volume.
+
+% thirteen start
+\begin{corollary}\label{cor:thirteen}
+In a centre-preprocessed optimal frame, \(L\ge\thirteenend\) implies
+\(I(K)\le26\). In an arbitrary optimal frame, strict inequality
+suffices.
+\end{corollary}
+\begin{proof}
+Above \(89/25\) apply Corollary~\ref{cor:balancedridge}, including
+equality in the preprocessed position. For the successive closed
+bands below that value scale a maximizing row to the lower endpoint,
+bounding each blocker norm by the upper one. On \([7/2,89/25]\)
+the single ordered parameter tetrahedron permits deletion of all
+four positive edge pairs. Add the diagonal line and retain the twelve
+mixed edge lines. On \([17/5,7/2]\) four of five leaves use the
+same line. The fifth uses \((3,3,3,4)\). The tests use
+Lemmas~\ref{lem:caps} and~\ref{lem:ridge}. The next three bands, with successive lower endpoints \(67/20\), \(10/3\) and \(33/10\), use seven, five and nine leaves. In the cell at the vertex \((1,1,1,3/10)\) the single replacement is \((1,1,1,3)\).
+The verifier checks at every leaf that the number of deleted pairs
+exceeds the number of replacements by at least three, or verifies
+one of the stated analytic twenty-six-direction criteria. Apply
+Lemma~\ref{lem:tree} at the cube vertices and use arbitrarily small
+shears for the strict assertion.
+\end{proof}
+% thirteen end
+
+% fourteen start
+\begin{corollary}\label{cor:fourteen}
+In a centre-preprocessed optimal frame, \(L\ge 13/4\) implies
+\(I(K)\le28\). Strict inequality suffices in an arbitrary optimal frame.
+\end{corollary}
+\begin{proof}
+Above \(33/10\) use Corollary~\ref{cor:thirteen}, which includes
+its endpoint in this position. For the remaining interval scale the
+ordered maximizing row to \(T\), bounding blocker norms by the
+right endpoint of the band or by a larger verified cap. Apply Lemmas~\ref{lem:caps} and~\ref{lem:ridge} with
+at least two more deleted edge pairs than replacement lines.
+At \(T=13/4\), thirteen closed cells cover the ordered normal simplex for \(13/4\le L\le33/10\). The cell at \((1,1,1,1/4)\) retains \((1,1,1,0)\), deletes the other three positive edge pairs and adds the line through \((1,1,1,4)\).
+Here \(T>3\), so the entire parameter tetrahedron has positive
+coordinates and each midpoint subdivision halves its volume.
+A certified cell applies whenever \(Tp/L\) belongs to it and \(L\) is in its stated band. The supplement verifies the line count and all
+blocker exclusions in each cell. Lemma~\ref{lem:tree} treats the
+corners. Small changes of frame give the strict assertion.
+\end{proof}
+% fourteen end
+
 
 \section{What a choice of exterior edges can force}\label{sec:examples}
 
@@ -1875,12 +2644,69 @@ less than one, have incidence one at \({\bf1}\), and give opposite
 strict signs on \(d\). Hadamard's determinant inequality ensures
 optimality of the coordinate frame.
 
+\subsection{A square-face test for arbitrary lines}
+
+There is a reduction independent of the midpoint construction. Write
+\(h_P(w)=\max_{q\in P}q\cdot w\). For any two distinct indices,
+\begin{equation}\label{eq:widthsum}
+ h_P(e_i+e_j)+h_P(e_i-e_j)\le3 .
+\end{equation}
+Indeed, write the two maxima as \(u,v\), attained by rows \(q,r\).
+The complementary absolute coordinates in sum and difference
+coordinates satisfy \(|q_i-q_j|\le2-u\) and
+\(|r_i+r_j|\le2-v\). Therefore twice the absolute coordinate
+minor is at least \(uv-(2-u)(2-v)=2u+2v-4\), proving the claim.
+The bound is attained on the absolute convex hull of the coordinate
+axes and \(e_i+e_j\).
+
+In fact these signed inequalities give the convex hull of the
+allowable two-row projections. Regard a two-by-two matrix as a point
+of the four-cube and cut by \(\langle S,X\rangle\le3\) for every
+sign matrix \(S\) with \(|\det S|=2\). Each inequality holds for
+\(|\det X|\le1\) by the preceding calculation with row and column
+reflections. It truncates just the corner \(S\), at distance one
+in \(\ell_1\). Distinct truncated corners differ in at least two
+signs and hence have distance at least four. The resulting vertices
+are the uncut sign matrices and the midpoints of edges incident to
+a cut corner. Their determinants have absolute value zero and one,
+respectively. The cut polytope is therefore exactly
+\(\conv\{X\in[-1,1]^{2\times2}:|\det X|\le1\}\).
+
+For every coordinate pair choose a sign \(s_{ij}\) with
+\(h_P(e_i+s_{ij}e_j)\le3/2\). Up to reflections and permutations
+there are just three possible sign arrays. The four products around
+the triangles of the complete graph have product one, and determine
+the edge signs up to switching signs at vertices. A permutation can
+take any two triangles to any other pair. Thus the number of negative
+triangle products, zero, two or four, determines the class. This
+gives three explicit outer polytopes for the polar at any given cap
+on \(L\).
+
+\begin{lemma}\label{lem:squares}
+Suppose \(C\subset K\subset Q\). For a finite set of lines \(D\),
+the open cylinders \(\inte K+\ell\), \(\ell\in D\), cover \(Q\)
+if they cover the axis centres and every square face of \(Q\).
+It suffices to test four centres and twelve squares up to antipodes.
+In particular this test suffices for illumination of \(K\) by the
+opposite directions of \(D\).
+\end{lemma}
+\begin{proof}
+At a missed point \(x\) choose for each line a perpendicular polar
+row with \(q\cdot x\ge1\), by separation of the open cylinder.
+Extend the ray from zero to a point \(y\) of a cube facet. All these
+inequalities persist. Let \(e\) be the signed axis centre of the
+facet. If \(y\ne e\), continue the ray from \(e\) through \(y\)
+to the boundary of the facet. Since \(q\cdot e\le1\), every row
+retains incidence at least one. The endpoint is on a square.
+A cylinder containing a boundary point of \(K\) supplies a
+nonzero step into the interior along one of its two directions.
+\end{proof}
+
 \section{The interval still to be covered}
 
-The two uniform estimates leave \(2+\delta_0<L<\bandend\) in a
+The two uniform estimates leave \(2+\delta_{30}<L<\bandend\) in a
 centre-preprocessed frame, after removing the additional subclasses
-proved above. The lower estimate uses all sixteen unchanged sign
-directions. The upper estimate chooses the deleted edges and their
+proved above. The lower estimates use at most seven additional lines beside the signs or a cover determined by the large coordinate pairs. The upper estimate chooses the deleted edges and their
 replacements from the polar coordinates. Neither estimate assumes
 that the body is a polytope.
 
@@ -2027,19 +2853,18 @@ data and a single entry point, \texttt{verify\_all.py}, using Python
 and its standard library. The tests rebuild the signed contact orbits,
 polygon vertices, finite parameter subdivision, determinant and
 Bernstein calculations, and the vertex incidences of the examples.
-The new band tests use homogeneous integer coordinates to clip the
-primal cells and polar sections. The scale estimates are checked as
-rational inequalities without constructing the final dyadic
-denominator. The finite checks are exact Python calculations. The
+The band tests use homogeneous integer coordinates to clip the
+primal cells and polar sections. The coordinate-tube certificate replays every rank comparison, including its fractional endpoint corrections, and the exposed faces needed by an integer line. The numerical error bounds are rational inequalities. The line choices were found by numerical search. The supplement checks them in exact Python arithmetic, including every closed parameter cell. The
 passage to arbitrary convex bodies and the stability of the strict
 tests are proved in the text.
 
+\newpage
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the
-four-dimensional centrally symmetric illumination bound problem,
-directed the proof strategy, and take full responsibility for the
-mathematical content of the paper. AI assistants (Codex and
-Antigravity) contributed substantially to proof exploration,
+Qian Peng and Peiwei Wu conceived the research program, formulated the
+optimal-frame four-dimensional illumination questions studied here,
+directed the proof strategy, and take responsibility for the
+content of the paper. AI assistants (Codex and
+Antigravity) contributed to proof exploration,
 verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{9}

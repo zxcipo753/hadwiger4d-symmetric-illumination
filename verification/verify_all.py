@@ -9,7 +9,8 @@ def main():
         raise SystemExit("Use Python 3.10 or newer with assertions enabled.")
     here=Path(__file__).resolve().parent
     scripts=("contact_types.py","sign_family.py","diagonal_examples.py","direction_examples.py",
-             "single_edge.py","edge_mergers.py","tuned.py","fixed_deletion.py","adversarial.py")
+             "single_edge.py","edge_mergers.py","tuned.py","fixed_deletion.py","adversarial.py",
+             "quantitative.py","sliding.py","graphic.py","square_caps.py","incidence_margins.py","pair_widths.py","balanced_face.py","balanced_ridges.py","band_bounds.py","box_bounds.py","regional_normals.py","slice_bounds.py","thirteen_bounds.py","fourteen_bounds.py")
     for name in scripts:
         print(f"Checking {name}",flush=True)
         subprocess.run([sys.executable,"-I","-B","-c",
